@@ -1,0 +1,132 @@
+{
+  "columns": [
+    {
+      "name": "city",
+      "values": [
+        {
+          "value": "Arvada",
+          "count": 30
+        },
+        {
+          "value": "Littleton",
+          "count": 26
+        },
+        {
+          "value": "Denver",
+          "count": 18
+        },
+        {
+          "value": "Fort Collins",
+          "count": 3
+        },
+        {
+          "value": "Littleton ",
+          "count": 1
+        },
+        {
+          "value": "arvada",
+          "count": 1
+        },
+        {
+          "value": "Ft Collins",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "state",
+      "values": [
+        {
+          "value": "CO",
+          "count": 78
+        },
+        {
+          "value": "co",
+          "count": 1
+        },
+        {
+          "value": "Colorado",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "values": [
+        {
+          "value": "Active",
+          "count": 36
+        },
+        {
+          "value": "Sold",
+          "count": 26
+        },
+        {
+          "value": "Pending",
+          "count": 12
+        },
+        {
+          "value": "ACT",
+          "count": 2
+        },
+        {
+          "value": "active",
+          "count": 1
+        },
+        {
+          "value": "ACTIVE",
+          "count": 1
+        },
+        {
+          "value": "Closed",
+          "count": 1
+        },
+        {
+          "value": "Sold.",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "listing_agent",
+      "values": [
+        {
+          "value": "Maya Lindqvist",
+          "count": 16
+        },
+        {
+          "value": "Rosa Delgado-Whitfield",
+          "count": 12
+        },
+        {
+          "value": "Dev Okafor",
+          "count": 11
+        },
+        {
+          "value": "Priya Raman",
+          "count": 10
+        },
+        {
+          "value": "Elliot Achebe",
+          "count": 9
+        },
+        {
+          "value": "Tomasz Brennan",
+          "count": 8
+        },
+        {
+          "value": "Hannah Kowalczyk",
+          "count": 7
+        },
+        {
+          "value": "Marcus Oyelaran",
+          "count": 6
+        },
+        {
+          "value": "Tomasz  Brennan",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

@@ -95,3 +95,27 @@ export const TASK_CONVERTERS: { [T in AnalysisTask]: Converter<T> } = {
   derivations: derivationIssues,
   validations: validationIssues,
 };
+
+/**
+ * Validates a task's findings. TypeScript cannot narrow a schema looked up by a generic task,
+ * so the one cast that needs lives here.
+ */
+export function parseFindings<T extends AnalysisTask>(
+  task: T,
+  value: unknown,
+): { success: true; data: TaskFindings<T> } | { success: false } {
+  const result = TASK_SCHEMAS[task].findings.safeParse(value);
+  return result.success
+    ? { success: true, data: result.data as TaskFindings<T> }
+    : { success: false };
+}
+
+export function convertFindings<T extends AnalysisTask>(
+  task: T,
+  context: ConversionContext,
+  input: TaskInput<T>,
+  findings: TaskFindings<T>,
+): Conversion {
+  const convert: Converter<T> = TASK_CONVERTERS[task];
+  return convert(context, input, findings);
+}

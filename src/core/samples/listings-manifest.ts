@@ -22,8 +22,16 @@ export type PlantedProblem =
       column: string | null;
       problem: string;
       expected: string;
+      /** The model task that must raise it, or null when it must stay a flag of the rules alone. */
+      detector: string | null;
+      /** The suggested value, "delete-row", or null when the issue is flag-only. */
+      fix: string | null;
+      /** True when a rule already covers the cell, so the finding is counted as redundant. */
+      redundant: boolean;
       /** For near duplicates: the line of the other row in the pair. */
       pairedWith?: number;
+      /** For near duplicates: the line of the row to delete. */
+      deletes?: number;
     };
 
 export const SAMPLE_PATH = "public/samples/listings.csv";
@@ -44,6 +52,9 @@ export const LISTINGS_MANIFEST: readonly PlantedProblem[] = [
     column: "status",
     problem: "ACT abbreviation",
     expected: "Suggest Active",
+    detector: "ai-consistency",
+    fix: "Active",
+    redundant: false,
   },
   {
     handledBy: "model",
@@ -52,6 +63,10 @@ export const LISTINGS_MANIFEST: readonly PlantedProblem[] = [
     problem: "same listing as line 10, address written 2280 Cedar Ridge Drive",
     expected: "Judge as a duplicate of line 10",
     pairedWith: 10,
+    detector: "ai-duplicate",
+    fix: "delete-row",
+    redundant: false,
+    deletes: 44,
   },
   {
     handledBy: "rules",
@@ -86,6 +101,9 @@ export const LISTINGS_MANIFEST: readonly PlantedProblem[] = [
     column: "price_per_sqft",
     problem: "empty price per square foot",
     expected: "Suggest 357, derived as list_price / sqft in the same row",
+    detector: "ai-derivation",
+    fix: "357",
+    redundant: false,
   },
   {
     handledBy: "rules",
@@ -169,6 +187,17 @@ export const LISTINGS_MANIFEST: readonly PlantedProblem[] = [
     fix: null,
   },
   {
+    handledBy: "model",
+    line: 38,
+    column: "year_built",
+    problem: "built in 2090",
+    expected:
+      "Flag through a validation rule; the outlier rule already flags it, so the finding is redundant",
+    detector: "ai-validation",
+    fix: null,
+    redundant: true,
+  },
+  {
     handledBy: "rules",
     line: 40,
     column: "sqft",
@@ -219,6 +248,9 @@ export const LISTINGS_MANIFEST: readonly PlantedProblem[] = [
     column: "status",
     problem: "Closed for a sold listing",
     expected: "Suggest Sold",
+    detector: "ai-consistency",
+    fix: "Sold",
+    redundant: false,
   },
   {
     handledBy: "rules",
@@ -244,6 +276,9 @@ export const LISTINGS_MANIFEST: readonly PlantedProblem[] = [
     column: "year_built",
     problem: "empty year built",
     expected: "Leave flagged: nothing in the row determines it",
+    detector: null,
+    fix: null,
+    redundant: false,
   },
   {
     handledBy: "rules",
@@ -269,6 +304,9 @@ export const LISTINGS_MANIFEST: readonly PlantedProblem[] = [
     column: "price_per_sqft",
     problem: "empty price per square foot",
     expected: "Leave flagged: sqft is missing, so it cannot be derived",
+    detector: null,
+    fix: null,
+    redundant: false,
   },
   {
     handledBy: "rules",
@@ -350,6 +388,10 @@ export const LISTINGS_MANIFEST: readonly PlantedProblem[] = [
     problem: "same listing as line 18, address written 915 Aspen Avenue",
     expected: "Judge as a duplicate of line 18",
     pairedWith: 18,
+    detector: "ai-duplicate",
+    fix: "delete-row",
+    redundant: false,
+    deletes: 18,
   },
   {
     handledBy: "rules",
@@ -375,6 +417,9 @@ export const LISTINGS_MANIFEST: readonly PlantedProblem[] = [
     column: "state",
     problem: "state written as Colorado",
     expected: "Suggest CO",
+    detector: "ai-consistency",
+    fix: "CO",
+    redundant: false,
   },
   {
     handledBy: "model",
@@ -382,6 +427,9 @@ export const LISTINGS_MANIFEST: readonly PlantedProblem[] = [
     column: "city",
     problem: "Ft Collins abbreviation",
     expected: "Suggest Fort Collins",
+    detector: "ai-consistency",
+    fix: "Fort Collins",
+    redundant: false,
   },
   {
     handledBy: "rules",
@@ -416,6 +464,9 @@ export const LISTINGS_MANIFEST: readonly PlantedProblem[] = [
     column: "status",
     problem: "ACT abbreviation",
     expected: "Suggest Active",
+    detector: "ai-consistency",
+    fix: "Active",
+    redundant: false,
   },
   {
     handledBy: "rules",

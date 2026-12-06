@@ -1,0 +1,600 @@
+{
+  "today": "2026-12-06",
+  "columns": [
+    {
+      "name": "listing_id",
+      "inferredType": "identifier",
+      "valueCount": 80,
+      "missingCount": 0,
+      "distinctCount": 78,
+      "topValues": [
+        {
+          "value": "CO-1006",
+          "count": 2
+        },
+        {
+          "value": "CO-1013",
+          "count": 2
+        },
+        {
+          "value": "CO-1001",
+          "count": 1
+        },
+        {
+          "value": "CO-1002",
+          "count": 1
+        },
+        {
+          "value": "CO-1003",
+          "count": 1
+        }
+      ],
+      "numericSummary": null,
+      "dateSummary": null,
+      "dominantFormat": "AA-NNNN",
+      "dateOrder": null
+    },
+    {
+      "name": "mls_number",
+      "inferredType": "identifier",
+      "valueCount": 80,
+      "missingCount": 0,
+      "distinctCount": 78,
+      "topValues": [
+        {
+          "value": "02325376",
+          "count": 2
+        },
+        {
+          "value": "02735616",
+          "count": 2
+        },
+        {
+          "value": "00645888",
+          "count": 1
+        },
+        {
+          "value": "06693120",
+          "count": 1
+        },
+        {
+          "value": "03062272",
+          "count": 1
+        }
+      ],
+      "numericSummary": null,
+      "dateSummary": null,
+      "dominantFormat": "NNNNNNNN",
+      "dateOrder": null
+    },
+    {
+      "name": "address",
+      "inferredType": "text",
+      "valueCount": 80,
+      "missingCount": 0,
+      "distinctCount": 78,
+      "topValues": [
+        {
+          "value": "2132 Kestrel St",
+          "count": 2
+        },
+        {
+          "value": "6308 Bristlecone St",
+          "count": 2
+        },
+        {
+          "value": "4276 Bristlecone St",
+          "count": 1
+        },
+        {
+          "value": "2796 Maple St",
+          "count": 1
+        },
+        {
+          "value": "6148 Bristlecone St",
+          "count": 1
+        }
+      ],
+      "numericSummary": null,
+      "dateSummary": null,
+      "dominantFormat": null,
+      "dateOrder": null
+    },
+    {
+      "name": "city",
+      "inferredType": "categorical",
+      "valueCount": 80,
+      "missingCount": 0,
+      "distinctCount": 7,
+      "topValues": [
+        {
+          "value": "Arvada",
+          "count": 30
+        },
+        {
+          "value": "Littleton",
+          "count": 26
+        },
+        {
+          "value": "Denver",
+          "count": 18
+        },
+        {
+          "value": "Fort Collins",
+          "count": 3
+        },
+        {
+          "value": "Littleton ",
+          "count": 1
+        }
+      ],
+      "numericSummary": null,
+      "dateSummary": null,
+      "dominantFormat": null,
+      "dateOrder": null
+    },
+    {
+      "name": "state",
+      "inferredType": "categorical",
+      "valueCount": 80,
+      "missingCount": 0,
+      "distinctCount": 3,
+      "topValues": [
+        {
+          "value": "CO",
+          "count": 78
+        },
+        {
+          "value": "co",
+          "count": 1
+        },
+        {
+          "value": "Colorado",
+          "count": 1
+        }
+      ],
+      "numericSummary": null,
+      "dateSummary": null,
+      "dominantFormat": null,
+      "dateOrder": null
+    },
+    {
+      "name": "zip",
+      "inferredType": "postal-code",
+      "valueCount": 80,
+      "missingCount": 0,
+      "distinctCount": 11,
+      "topValues": [
+        {
+          "value": "80002",
+          "count": 31
+        },
+        {
+          "value": "80120",
+          "count": 27
+        },
+        {
+          "value": "80218",
+          "count": 5
+        },
+        {
+          "value": "80205",
+          "count": 4
+        },
+        {
+          "value": "80202",
+          "count": 4
+        }
+      ],
+      "numericSummary": null,
+      "dateSummary": null,
+      "dominantFormat": "NNNNN",
+      "dateOrder": null
+    },
+    {
+      "name": "list_price",
+      "inferredType": "integer",
+      "valueCount": 80,
+      "missingCount": 0,
+      "distinctCount": 75,
+      "topValues": [
+        {
+          "value": "1042000",
+          "count": 2
+        },
+        {
+          "value": "549000",
+          "count": 2
+        },
+        {
+          "value": "929000",
+          "count": 2
+        },
+        {
+          "value": "1459000",
+          "count": 2
+        },
+        {
+          "value": "696000",
+          "count": 2
+        }
+      ],
+      "numericSummary": {
+        "min": 1,
+        "q1": 468750,
+        "median": 652000,
+        "q3": 945625,
+        "max": 1560500
+      },
+      "dateSummary": null,
+      "dominantFormat": "0",
+      "dateOrder": null
+    },
+    {
+      "name": "bedrooms",
+      "inferredType": "integer",
+      "valueCount": 80,
+      "missingCount": 0,
+      "distinctCount": 6,
+      "topValues": [
+        {
+          "value": "2",
+          "count": 26
+        },
+        {
+          "value": "4",
+          "count": 18
+        },
+        {
+          "value": "3",
+          "count": 14
+        },
+        {
+          "value": "1",
+          "count": 11
+        },
+        {
+          "value": "5",
+          "count": 10
+        }
+      ],
+      "numericSummary": {
+        "min": 1,
+        "q1": 2,
+        "median": 3,
+        "q3": 4,
+        "max": 45
+      },
+      "dateSummary": null,
+      "dominantFormat": "0",
+      "dateOrder": null
+    },
+    {
+      "name": "bathrooms",
+      "inferredType": "decimal",
+      "valueCount": 79,
+      "missingCount": 1,
+      "distinctCount": 6,
+      "topValues": [
+        {
+          "value": "2",
+          "count": 31
+        },
+        {
+          "value": "1.5",
+          "count": 19
+        },
+        {
+          "value": "2.5",
+          "count": 16
+        },
+        {
+          "value": "3.5",
+          "count": 6
+        },
+        {
+          "value": "3",
+          "count": 5
+        }
+      ],
+      "numericSummary": {
+        "min": 1,
+        "q1": 1.5,
+        "median": 2,
+        "q3": 2.5,
+        "max": 3.5
+      },
+      "dateSummary": null,
+      "dominantFormat": "0",
+      "dateOrder": null
+    },
+    {
+      "name": "sqft",
+      "inferredType": "integer",
+      "valueCount": 79,
+      "missingCount": 1,
+      "distinctCount": 48,
+      "topValues": [
+        {
+          "value": "800",
+          "count": 4
+        },
+        {
+          "value": "1750",
+          "count": 3
+        },
+        {
+          "value": "1550",
+          "count": 3
+        },
+        {
+          "value": "2650",
+          "count": 3
+        },
+        {
+          "value": "1700",
+          "count": 3
+        }
+      ],
+      "numericSummary": {
+        "min": 0,
+        "q1": 1400,
+        "median": 1900,
+        "q3": 2850,
+        "max": 3750
+      },
+      "dateSummary": null,
+      "dominantFormat": "0",
+      "dateOrder": null
+    },
+    {
+      "name": "price_per_sqft",
+      "inferredType": "integer",
+      "valueCount": 78,
+      "missingCount": 2,
+      "distinctCount": 57,
+      "topValues": [
+        {
+          "value": "323",
+          "count": 4
+        },
+        {
+          "value": "331",
+          "count": 3
+        },
+        {
+          "value": "298",
+          "count": 3
+        },
+        {
+          "value": "241",
+          "count": 3
+        },
+        {
+          "value": "357",
+          "count": 2
+        }
+      ],
+      "numericSummary": {
+        "min": 239,
+        "q1": 288.5,
+        "median": 326.5,
+        "q3": 364.75,
+        "max": 459
+      },
+      "dateSummary": null,
+      "dominantFormat": "0",
+      "dateOrder": null
+    },
+    {
+      "name": "year_built",
+      "inferredType": "integer",
+      "valueCount": 79,
+      "missingCount": 1,
+      "distinctCount": 33,
+      "topValues": [
+        {
+          "value": "1982",
+          "count": 9
+        },
+        {
+          "value": "1954",
+          "count": 5
+        },
+        {
+          "value": "1970",
+          "count": 5
+        },
+        {
+          "value": "1966",
+          "count": 4
+        },
+        {
+          "value": "1990",
+          "count": 4
+        }
+      ],
+      "numericSummary": {
+        "min": 1952,
+        "q1": 1970,
+        "median": 1982,
+        "q3": 1996,
+        "max": 2090
+      },
+      "dateSummary": null,
+      "dominantFormat": "0",
+      "dateOrder": null
+    },
+    {
+      "name": "status",
+      "inferredType": "categorical",
+      "valueCount": 80,
+      "missingCount": 0,
+      "distinctCount": 8,
+      "topValues": [
+        {
+          "value": "Active",
+          "count": 36
+        },
+        {
+          "value": "Sold",
+          "count": 26
+        },
+        {
+          "value": "Pending",
+          "count": 12
+        },
+        {
+          "value": "ACT",
+          "count": 2
+        },
+        {
+          "value": "active",
+          "count": 1
+        }
+      ],
+      "numericSummary": null,
+      "dateSummary": null,
+      "dominantFormat": null,
+      "dateOrder": null
+    },
+    {
+      "name": "list_date",
+      "inferredType": "date",
+      "valueCount": 80,
+      "missingCount": 0,
+      "distinctCount": 49,
+      "topValues": [
+        {
+          "value": "2025-08-01",
+          "count": 4
+        },
+        {
+          "value": "2025-02-01",
+          "count": 4
+        },
+        {
+          "value": "2025-03-17",
+          "count": 3
+        },
+        {
+          "value": "2025-07-09",
+          "count": 3
+        },
+        {
+          "value": "2025-08-25",
+          "count": 3
+        }
+      ],
+      "numericSummary": null,
+      "dateSummary": {
+        "min": "2025-01-01",
+        "q1": "2025-03-04",
+        "median": "2025-05-17",
+        "q3": "2025-07-21",
+        "max": "2025-09-25"
+      },
+      "dominantFormat": "YYYY-MM-DD",
+      "dateOrder": "month-first"
+    },
+    {
+      "name": "listing_agent",
+      "inferredType": "categorical",
+      "valueCount": 80,
+      "missingCount": 0,
+      "distinctCount": 9,
+      "topValues": [
+        {
+          "value": "Maya Lindqvist",
+          "count": 16
+        },
+        {
+          "value": "Rosa Delgado-Whitfield",
+          "count": 12
+        },
+        {
+          "value": "Dev Okafor",
+          "count": 11
+        },
+        {
+          "value": "Priya Raman",
+          "count": 10
+        },
+        {
+          "value": "Elliot Achebe",
+          "count": 9
+        }
+      ],
+      "numericSummary": null,
+      "dateSummary": null,
+      "dominantFormat": null,
+      "dateOrder": null
+    },
+    {
+      "name": "agent_email",
+      "inferredType": "email",
+      "valueCount": 80,
+      "missingCount": 0,
+      "distinctCount": 10,
+      "topValues": [
+        {
+          "value": "maya.lindqvist@example.com",
+          "count": 16
+        },
+        {
+          "value": "rosa.delgado@example.com",
+          "count": 11
+        },
+        {
+          "value": "priya.raman@example.com",
+          "count": 10
+        },
+        {
+          "value": "dev.okafor@example.com",
+          "count": 10
+        },
+        {
+          "value": "elliot.achebe@example.com",
+          "count": 9
+        }
+      ],
+      "numericSummary": null,
+      "dateSummary": null,
+      "dominantFormat": null,
+      "dateOrder": null
+    },
+    {
+      "name": "agent_phone",
+      "inferredType": "phone",
+      "valueCount": 79,
+      "missingCount": 1,
+      "distinctCount": 11,
+      "topValues": [
+        {
+          "value": "(303) 555-0142",
+          "count": 15
+        },
+        {
+          "value": "(303) 555-0167",
+          "count": 12
+        },
+        {
+          "value": "(720) 555-0118",
+          "count": 11
+        },
+        {
+          "value": "(303) 555-0153",
+          "count": 9
+        },
+        {
+          "value": "(720) 555-0176",
+          "count": 9
+        }
+      ],
+      "numericSummary": null,
+      "dateSummary": null,
+      "dominantFormat": "(NNN) NNN-NNNN",
+      "dateOrder": null
+    }
+  ]
+}

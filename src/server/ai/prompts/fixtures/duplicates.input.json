@@ -1,0 +1,119 @@
+{
+  "columns": [
+    "listing_id",
+    "mls_number",
+    "address",
+    "city",
+    "state",
+    "zip",
+    "list_price",
+    "bedrooms",
+    "bathrooms",
+    "sqft",
+    "price_per_sqft",
+    "year_built",
+    "status",
+    "list_date",
+    "listing_agent",
+    "agent_email",
+    "agent_phone"
+  ],
+  "pairs": [
+    {
+      "rows": [
+        {
+          "rowId": "r8",
+          "values": [
+            "CO-1009",
+            "06161920",
+            "2280 Cedar Ridge Dr",
+            "Denver",
+            "CO",
+            "80202",
+            "549000",
+            "2",
+            "1.5",
+            "1700",
+            "323",
+            "2012",
+            "Pending",
+            "2025-09-13",
+            "Elliot Achebe",
+            "elliot.achebe@example.com",
+            "(720) 555-0176"
+          ]
+        },
+        {
+          "rowId": "r42",
+          "values": [
+            "CO-1101",
+            "04471893",
+            "2280 Cedar Ridge Drive",
+            "Denver",
+            "CO",
+            "80202",
+            "549000",
+            "2",
+            "1.5",
+            "1700",
+            "323",
+            "2012",
+            "Pending",
+            "2025-05-12",
+            "Elliot Achebe",
+            "elliot.achebe@example.com",
+            "(720) 555-0176"
+          ]
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "rowId": "r16",
+          "values": [
+            "CO-1017",
+            "08659840",
+            "915 Aspen Ave",
+            "Littleton",
+            "CO",
+            "80120",
+            "1459000",
+            "5",
+            "3.5",
+            "3750",
+            "389",
+            "1976",
+            "Active",
+            "2025-01-01",
+            "Priya Raman",
+            "priya.raman@example.com",
+            "(303) 555-0153"
+          ]
+        },
+        {
+          "rowId": "r65",
+          "values": [
+            "CO-1102",
+            "05093318",
+            "915 Aspen Avenue",
+            "Littleton",
+            "CO",
+            "80120",
+            "1459000",
+            "5",
+            "3.5",
+            "3750",
+            "389",
+            "1976",
+            "Active",
+            "2025-06-03",
+            "Priya Raman",
+            "priya.raman@example.com",
+            "(303) 555-0153"
+          ]
+        }
+      ]
+    }
+  ]
+}

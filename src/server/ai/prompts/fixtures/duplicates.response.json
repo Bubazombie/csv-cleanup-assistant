@@ -1,0 +1,30 @@
+{
+  "id": "msg_01Hq7duplicatesFixture",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-sonnet-5-5",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "EqQBCkYIBxgCKkDk3m0fixture0signature0omitted"
+    },
+    {
+      "type": "text",
+      "text": "{\"judgements\":[{\"firstRowId\":\"r8\",\"secondRowId\":\"r42\",\"sameRecord\":true,\"keepRowId\":\"r8\",\"rationale\":\"Same address once Dr and Drive are read alike, with the same price, rooms, size, year and agent; both rows are complete, and row r8 was listed later.\",\"confidence\":0.9},{\"firstRowId\":\"r16\",\"secondRowId\":\"r65\",\"sameRecord\":true,\"keepRowId\":\"r65\",\"rationale\":\"Same house at 915 Aspen Avenue with identical price, rooms, size and year; both are complete and r65 has the later listing date.\",\"confidence\":0.89}]}"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 1530,
+    "output_tokens": 233,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": null,
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "inference_geo": "global"
+  }
+}
