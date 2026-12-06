@@ -40,6 +40,14 @@ export type AnalysisConfig = {
     /** Variants with one fingerprint almost always mean the same; the most common one may still be wrong. */
     readonly confidence: number;
   };
+  readonly nearDuplicates: {
+    /** Only columns at least this distinct form blocks; shared low-cardinality values say little. */
+    readonly blockingMinDistinctRatio: number;
+    /** Larger blocks are skipped so the comparison count stays near-linear at the row limit. */
+    readonly maxBlockSize: number;
+    readonly minScore: number;
+    readonly maxPairs: number;
+  };
   readonly profile: {
     readonly topValueCount: number;
     /** A typed column needs at least this share of its non-missing values to match the type. */
@@ -98,6 +106,12 @@ export const ANALYSIS_CONFIG: AnalysisConfig = {
   },
   inconsistentVariants: {
     confidence: 0.9,
+  },
+  nearDuplicates: {
+    blockingMinDistinctRatio: 0.3,
+    maxBlockSize: 20,
+    minScore: 0.75,
+    maxPairs: 50,
   },
   profile: {
     topValueCount: 5,
