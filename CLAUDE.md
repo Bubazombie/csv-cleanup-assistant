@@ -57,7 +57,7 @@ The working session (dataset, suggestions, decisions, manual edits) autosaves to
 
 ## Domain vocabulary
 
-Use these names in code: `Dataset`, `Column`, `Row`, `CellRef` (rowId, columnId), `Issue` (kind: `duplicate` | `inconsistent` | `missing` | `suspicious` | `format`), `Suggestion` (proposed change, rationale, source: `rule` | `ai`, confidence), `Decision` (`accepted` | `rejected` | `edited`), `ManualEdit`, `ChangeLog`.
+Use these names in code: `Dataset`, `Column`, `Row`, `CellRef` (rowId, columnId), `Issue` (kind: `duplicate` | `inconsistent` | `missing` | `suspicious` | `format`), `Suggestion` (proposed change, rationale, source: `rule` | `ai`, confidence), `Change` (`set-cell` | `delete-row`: what a Suggestion proposes), `Decision` (`accepted` | `rejected` | `edited`), `ManualEdit`, `ReviewMark` (resolves a flag-only Issue, one without a Suggestion, without changing data; editing one of its cells also resolves it), `ChangeLog`.
 
 ## AI integration
 

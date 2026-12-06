@@ -28,7 +28,7 @@ export default defineConfig({
         "src/components/**/*.{ts,tsx}",
         "src/lib/**/*.{ts,tsx}",
       ],
-      exclude: ["**/*.test.{ts,tsx}"],
+      exclude: ["**/*.test.{ts,tsx}", "src/**/testing/**"],
       thresholds: {
         ...thresholds,
         "src/core/**": coreThresholds,
