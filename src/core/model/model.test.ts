@@ -208,7 +208,9 @@ describe("SessionSchema", () => {
   });
 
   it("needs the state of every model check and no empty history steps", () => {
-    const { validations: _, ...three } = session.checks;
+    const three = Object.fromEntries(
+      Object.entries(session.checks).filter(([task]) => task !== "validations"),
+    );
     expect(SessionSchema.safeParse({ ...session, checks: three }).success).toBe(
       false,
     );
