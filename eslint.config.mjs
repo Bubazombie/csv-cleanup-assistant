@@ -27,7 +27,7 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    // Enforces the dependency rule from CLAUDE.md between src folders.
+    // Enforces the dependency rule from the agent guidelines between src folders.
     name: "project/architecture",
     files: ["src/**/*.{ts,tsx}"],
     rules: {
