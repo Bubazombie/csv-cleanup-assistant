@@ -180,13 +180,21 @@ describe("review schemas", () => {
 
 describe("SessionSchema", () => {
   const session = {
-    version: 1,
+    version: 2,
     fileName: "listings.csv",
+    fileBytes: 1200,
     dataset,
     issues: [flagOnlyIssue],
+    checks: {
+      consistency: { status: "done", found: 0 },
+      duplicates: { status: "running" },
+      derivations: { status: "failed", message: "Try again." },
+      validations: { status: "done", found: 3 },
+    },
     decisions: [],
     manualEdits: [],
     reviewMarks: [{ issueId: flagOnlyIssue.id }],
+    history: [[flagOnlyIssue.id]],
   };
 
   it("restores a valid stored session", () => {
@@ -194,7 +202,17 @@ describe("SessionSchema", () => {
   });
 
   it("rejects a stored session from another version", () => {
-    expect(SessionSchema.safeParse({ ...session, version: 2 }).success).toBe(
+    expect(SessionSchema.safeParse({ ...session, version: 1 }).success).toBe(
+      false,
+    );
+  });
+
+  it("needs the state of every model check and no empty history steps", () => {
+    const { validations: _, ...three } = session.checks;
+    expect(SessionSchema.safeParse({ ...session, checks: three }).success).toBe(
+      false,
+    );
+    expect(SessionSchema.safeParse({ ...session, history: [[]] }).success).toBe(
       false,
     );
   });
