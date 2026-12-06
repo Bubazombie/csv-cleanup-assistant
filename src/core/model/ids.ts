@@ -33,3 +33,13 @@ export function issueIdFor(
 export function suggestionIdFor(issueId: string): string {
   return `${issueId}/fix`;
 }
+
+/** The position a row ID was derived from. */
+export function rowIndexOf(id: RowId): number {
+  return Number(id.slice(1));
+}
+
+/** The position a column ID was derived from. */
+export function columnIndexOf(id: ColumnId): number {
+  return Number(id.slice(1));
+}
