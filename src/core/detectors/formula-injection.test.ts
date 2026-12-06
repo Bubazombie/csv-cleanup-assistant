@@ -72,6 +72,14 @@ describe("formulaInjection", () => {
     ).toEqual(["'=1+1", "'+SUM(A1:A2)", "'@cmd", "'-2+3"]);
   });
 
+  it("flags a value that starts with - even when its digits read as a phone number", () => {
+    expect(
+      fixes(
+        detectInColumn(formulaInjection, "agent_phone", ["-1-2-3-4-5-6-7"]),
+      ),
+    ).toEqual(["'-1-2-3-4-5-6-7"]);
+  });
+
   it("leaves missing values and placeholders such as - to the missing-value rule", () => {
     expect(
       detectInColumn(formulaInjection, "a", ["-", "--", "", "\t", "\r"]),

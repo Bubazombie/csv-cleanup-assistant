@@ -14,8 +14,9 @@ const FORMULA_START = /^[=+\-@]/;
 /**
  * Values a spreadsheet app would run as a formula when the exported file is opened, such as
  * =HYPERLINK(...). Valid numbers such as -5, and phone numbers such as +1 970 555 0194 as the
- * phone check reads them, are left alone. Values whose whitespace-clean form
- * starts a formula are included, so that removing whitespace never creates one.
+ * phone check reads them, are left alone; a phone number never starts with -, so a value that
+ * does is not exempt as one. Values whose whitespace-clean form starts a formula are included,
+ * so that removing whitespace never creates one.
  */
 export const formulaInjection: Detector = {
   name: DETECTOR,
@@ -26,10 +27,7 @@ export const formulaInjection: Detector = {
         if (missingKind(value, config.missing.placeholderTokens) !== null)
           return [];
         const cleaned = normalizeWhitespace(value);
-        if (
-          parseNumber(cleaned) !== null ||
-          looksLikePhone(value.trim(), PHONE_COLUMN_PARSING)
-        )
+        if (parseNumber(cleaned) !== null || isPhoneNumber(value.trim()))
           return [];
         const startsFormula = FORMULA_START.test(cleaned);
         if (!startsFormula && !TRIGGER.test(value)) return [];
@@ -58,3 +56,7 @@ export const formulaInjection: Detector = {
       }),
     ),
 };
+
+function isPhoneNumber(text: string): boolean {
+  return !text.startsWith("-") && looksLikePhone(text, PHONE_COLUMN_PARSING);
+}
