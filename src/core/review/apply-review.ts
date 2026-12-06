@@ -38,9 +38,12 @@ export type ReviewOutcome = {
 /** Manual edits win over edited suggestions, which win over accepted ones. */
 const PRECEDENCE = { accepted: 1, edited: 2, manual: 3 } as const;
 
+type Origin = keyof typeof PRECEDENCE;
+
 type CellCandidate = {
   cell: CellRef;
   value: string;
+  origin: Origin;
   precedence: number;
   confidence: number;
   order: number;
@@ -149,6 +152,57 @@ export function applyReview(
   };
 }
 
+/** The value an approved change gives a cell, and how the user approved it. */
+export type ApprovedCell = {
+  readonly value: string;
+  readonly origin: Origin;
+  readonly source: ChangeLogEntry["source"];
+};
+
+export type ApprovedReview = {
+  /** By cell key; the winning change for each cell, settled as applyReview settles it. */
+  readonly cells: ReadonlyMap<string, ApprovedCell>;
+  readonly deletedRows: ReadonlySet<RowId>;
+};
+
+/**
+ * What the approved changes do to each cell they touch, without building a new dataset, so a
+ * view can show the reviewed values as the user decides. Targets are not checked against a
+ * dataset; a view looks up only cells that exist.
+ */
+export function approvedReview(
+  issues: readonly Issue[],
+  decisions: readonly Decision[],
+  manualEdits: readonly ManualEdit[],
+): ApprovedReview {
+  const { candidates, deletions } = approvedChanges(
+    issues,
+    decisions,
+    manualEdits,
+    [],
+  );
+  const winners = new Map<string, CellCandidate>();
+  for (const candidate of candidates) {
+    const key = cellKey(candidate.cell);
+    const current = winners.get(key);
+    if (current === undefined || outranks(candidate, current))
+      winners.set(key, candidate);
+  }
+  return {
+    cells: new Map(
+      [...winners].map(([key, winner]) => [
+        key,
+        {
+          value: winner.value,
+          origin: winner.origin,
+          source: winner.log.source,
+        },
+      ]),
+    ),
+    deletedRows: new Set(deletions.map((deletion) => deletion.rowId)),
+  };
+}
+
 function approvedChanges(
   issues: readonly Issue[],
   decisions: readonly Decision[],
@@ -187,6 +241,7 @@ function approvedChanges(
     candidates.push({
       cell: suggestion.change.cell,
       value: edited ? decision.value : suggestion.change.to,
+      origin: edited ? "edited" : "accepted",
       precedence: edited ? PRECEDENCE.edited : PRECEDENCE.accepted,
       confidence: suggestion.confidence,
       order,
@@ -212,6 +267,7 @@ function approvedChanges(
     candidates.push({
       cell: edit.cell,
       value: edit.value,
+      origin: "manual",
       precedence: PRECEDENCE.manual,
       confidence: 1,
       order,

@@ -8,7 +8,7 @@ import {
   type ManualEdit,
 } from "../model/review";
 import { buildDataset, deepFreeze } from "../testing/build-dataset";
-import { applyReview } from "./apply-review";
+import { applyReview, approvedReview } from "./apply-review";
 import { findSuggestionConflicts } from "./conflicts";
 import { issueStatuses } from "./issue-status";
 
@@ -506,6 +506,47 @@ describe("issueStatuses", () => {
       "inconsistent-variant:r1.c2": "edited",
       "missing-value:r3.c1": "edited",
       "missing-value:r3.c0": "reviewed",
+    });
+  });
+});
+
+describe("approvedReview", () => {
+  it("settles each cell as applyReview does and names how it was approved", () => {
+    const target = cell("r0", "c1");
+    const accepted = setCell("a:r0.c1", target, "$450,000", "450000");
+    const ai = setCell("b:r1.c2", cell("r1", "c2"), "active", "Active", {
+      source: "ai",
+    });
+    const review = approvedReview(
+      [accepted, ai, duplicate, cityFix],
+      [
+        accept(accepted),
+        { suggestionId: `${ai.id}/fix`, status: "edited", value: "Sold" },
+        accept(duplicate),
+        { suggestionId: `${cityFix.id}/fix`, status: "rejected" },
+      ],
+      [{ cell: cell("r3", "c0"), value: "Lakewood" }],
+    );
+
+    expect(Object.fromEntries(review.cells)).toEqual({
+      "r0.c1": { value: "450000", origin: "accepted", source: "rule" },
+      "r1.c2": { value: "Sold", origin: "edited", source: "ai" },
+      "r3.c0": { value: "Lakewood", origin: "manual", source: "manual" },
+    });
+    expect([...review.deletedRows]).toEqual(["r2"]);
+  });
+
+  it("lets a manual edit win over an accepted suggestion on the same cell", () => {
+    const review = approvedReview(
+      [cityFix],
+      [accept(cityFix)],
+      [{ cell: cell("r0", "c0"), value: "Aurora" }],
+    );
+
+    expect(review.cells.get("r0.c0")).toEqual({
+      value: "Aurora",
+      origin: "manual",
+      source: "manual",
     });
   });
 });
