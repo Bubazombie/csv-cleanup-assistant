@@ -355,16 +355,6 @@ export const LISTINGS_MANIFEST: readonly PlantedProblem[] = [
   },
   {
     handledBy: "rules",
-    line: 62,
-    column: "agent_phone",
-    problem:
-      "the same phone starts with +, so spreadsheet apps would read it as a formula",
-    detector: "formula-injection",
-    kind: "suspicious",
-    fix: "'+1 970 555 0194",
-  },
-  {
-    handledBy: "rules",
     line: 64,
     column: "list_date",
     problem: "year-first date with slashes",

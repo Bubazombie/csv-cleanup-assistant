@@ -47,6 +47,31 @@ describe("formulaInjection", () => {
     ).toEqual([]);
   });
 
+  it("leaves values that the phone check reads as phone numbers alone", () => {
+    expect(
+      detectInColumn(formulaInjection, "agent_phone", [
+        "+1 970 555 0194",
+        "+44 20 7946 0958",
+        "+1 (303) 555-0142",
+        " +33 1 23 45 67 89 ",
+      ]),
+    ).toEqual([]);
+  });
+
+  it("still flags formulas that are not phone numbers", () => {
+    expect(
+      fixes(
+        detectInColumn(formulaInjection, "agent_phone", [
+          "=1+1",
+          "+SUM(A1:A2)",
+          "@cmd",
+          "-2+3",
+          "+1 970 555 0194",
+        ]),
+      ),
+    ).toEqual(["'=1+1", "'+SUM(A1:A2)", "'@cmd", "'-2+3"]);
+  });
+
   it("leaves missing values and placeholders such as - to the missing-value rule", () => {
     expect(
       detectInColumn(formulaInjection, "a", ["-", "--", "", "\t", "\r"]),

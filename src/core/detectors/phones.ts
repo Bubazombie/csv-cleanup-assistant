@@ -6,6 +6,7 @@ import {
   digitsOf,
   fillDigitMask,
   looksLikePhone,
+  PHONE_COLUMN_PARSING,
 } from "../values/contacts";
 import {
   cellIssue,
@@ -60,7 +61,7 @@ function columnIssues(
         message: `${quoted(cell.value)} ${problem}`,
       });
 
-    if (!looksLikePhone(cell.text, { allowPlainDigits: true })) {
+    if (!looksLikePhone(cell.text, PHONE_COLUMN_PARSING)) {
       return [flag("suspicious", "is not a phone number.")];
     }
     if (digitMask(cell.text) === dominant.format) return [];

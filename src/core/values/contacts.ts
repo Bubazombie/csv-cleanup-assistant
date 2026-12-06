@@ -14,6 +14,13 @@ export function digitsOf(text: string): string {
   return text.replace(/\D/g, "");
 }
 
+/**
+ * How the phone-format rule reads values in a phone column, plain digit strings included. The
+ * formula rule reads values the same way, so a value one rule accepts as a phone number the
+ * other does not flag as a formula.
+ */
+export const PHONE_COLUMN_PARSING = { allowPlainDigits: true } as const;
+
 /** Plain digit strings count only when the column is known to hold phone numbers. */
 export function looksLikePhone(
   text: string,

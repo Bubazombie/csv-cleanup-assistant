@@ -1,4 +1,5 @@
 import { cellValue } from "../model/dataset";
+import { PHONE_COLUMN_PARSING, looksLikePhone } from "../values/contacts";
 import { missingKind } from "../values/missing";
 import { parseNumber } from "../values/numbers";
 import { normalizeWhitespace } from "../values/text";
@@ -12,7 +13,8 @@ const FORMULA_START = /^[=+\-@]/;
 
 /**
  * Values a spreadsheet app would run as a formula when the exported file is opened, such as
- * =HYPERLINK(...). Valid numbers such as -5 are left alone. Values whose whitespace-clean form
+ * =HYPERLINK(...). Valid numbers such as -5, and phone numbers such as +1 970 555 0194 as the
+ * phone check reads them, are left alone. Values whose whitespace-clean form
  * starts a formula are included, so that removing whitespace never creates one.
  */
 export const formulaInjection: Detector = {
@@ -24,7 +26,11 @@ export const formulaInjection: Detector = {
         if (missingKind(value, config.missing.placeholderTokens) !== null)
           return [];
         const cleaned = normalizeWhitespace(value);
-        if (parseNumber(cleaned) !== null) return [];
+        if (
+          parseNumber(cleaned) !== null ||
+          looksLikePhone(value.trim(), PHONE_COLUMN_PARSING)
+        )
+          return [];
         const startsFormula = FORMULA_START.test(cleaned);
         if (!startsFormula && !TRIGGER.test(value)) return [];
         return [
