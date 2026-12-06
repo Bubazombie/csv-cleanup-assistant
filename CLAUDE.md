@@ -26,6 +26,7 @@ Web app that takes a CSV upload, finds data-quality problems (duplicates, incons
 - `npm run format:check`: check formatting without writing
 - `npm run build`: production build
 - `npm run start`: serve the production build
+- `npm run ai:live-check`: manual check of the real model on the sample: findings, tokens, duration and cost per task. Calls the model provider and costs money; needs `ANTHROPIC_API_KEY`. Not part of CI or the test suite.
 
 Keep this list in sync with `package.json`.
 
