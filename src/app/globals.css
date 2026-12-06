@@ -1,24 +1,145 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Design tokens, named by role. Every text and background pair they form in the approved
+ * design measures at least 5.4:1. Tailwind's default palette, type scale, radii and shadows
+ * are cleared so that only these values can be used.
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #1b2130;
+  --color-muted: #586174;
+  --color-line: #dde1e8;
+  --color-line-soft: #e6e9ee;
+  --color-line-strong: #c9ced8;
+  --color-header: #fafbfc;
+  --color-rule: #b3261e;
+  --color-rule-tint: #fcecea;
+  --color-ai: #2850b8;
+  --color-ai-tint: #ecf1fc;
+  --color-flag: #ffefa6;
+  --color-highlight: #ffe066;
+  --color-selected: #f4f7fd;
+  --color-removed: #f3f4f6;
+  --color-disabled: #9aa3b2;
 
-@theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --text-*: initial;
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-15: 15px;
+  --text-16: 16px;
+  --text-17: 17px;
+  --text-18: 18px;
+  --text-20: 20px;
+  --text-22: 22px;
+  --text-26: 26px;
+  --text-34: 34px;
+  --text-48: 48px;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --radius-*: initial;
+  --radius-mark: 3px;
+  --radius-sm: 4px;
+  --radius-tip: 5px;
+  --radius-control: 6px;
+  --radius-panel: 8px;
+  --radius-card: 10px;
+  --radius-dialog: 12px;
+
+  --shadow-*: initial;
+  --shadow-toast: 0 8px 24px rgb(27 33 48 / 0.18);
+  --shadow-dialog: 0 16px 48px rgb(27 33 48 / 0.24);
+  /* Hover tints laid over any background, so one rule serves every surface. */
+  --shadow-hover-light: inset 0 0 0 100vmax rgb(27 33 48 / 0.06);
+  --shadow-hover-dark: inset 0 0 0 100vmax rgb(255 255 255 / 0.12);
+  --shadow-hover-pressed: inset 0 0 0 100vmax rgb(255 255 255 / 0.14);
+  --shadow-hover-row: inset 0 0 0 100vmax rgb(27 33 48 / 0.035);
+  --shadow-accepted-rule: inset 0 -2px 0 var(--color-rule);
+  --shadow-accepted-ai: inset 0 -2px 0 var(--color-ai);
+
+  --animate-*: initial;
+  --animate-enter: enter 240ms ease backwards;
+  --animate-spin: spin 0.8s linear infinite;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --font-*: initial;
+  --font-sans: var(--font-schibsted-grotesk), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-spline-sans-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ai);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    button,
+    a,
+    label,
+    [data-motion] {
+      transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        text-decoration-color 180ms ease,
+        box-shadow 180ms ease,
+        opacity 180ms ease,
+        transform 120ms ease;
+    }
+
+    button:active:not(:disabled),
+    a:active {
+      transform: scale(0.97);
+    }
+  }
+}
+
+/* Content that appears after a user action or an async result. */
+@utility enter {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: var(--animate-enter);
+  }
+}
+
+@utility spinner {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid var(--color-line-strong);
+  border-top-color: var(--color-ink);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: var(--animate-spin);
+  }
 }
