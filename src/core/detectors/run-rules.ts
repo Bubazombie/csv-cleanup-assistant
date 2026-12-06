@@ -7,6 +7,7 @@ import { profileColumns } from "../profile/profile-columns";
 import { type Detector } from "./detector";
 import { emails } from "./emails";
 import { exactDuplicates } from "./exact-duplicates";
+import { formulaInjection } from "./formula-injection";
 import { inconsistentVariants } from "./inconsistent-variants";
 import { leadingZeros } from "./leading-zeros";
 import { missingValues } from "./missing-values";
@@ -25,6 +26,7 @@ export const RULE_DETECTORS: readonly Detector[] = [
   typeMismatch,
   inconsistentVariants,
   outliers,
+  formulaInjection,
   whitespace,
 ];
 

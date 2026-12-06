@@ -36,6 +36,10 @@ export type AnalysisConfig = {
     readonly minPositiveShare: number;
     readonly confidence: number;
   };
+  readonly formulaInjection: {
+    /** Below 1 because the apostrophe stays in the value for readers of the file that are not spreadsheets. */
+    readonly confidence: number;
+  };
   readonly inconsistentVariants: {
     /** Variants with one fingerprint almost always mean the same; the most common one may still be wrong. */
     readonly confidence: number;
@@ -103,6 +107,9 @@ export const ANALYSIS_CONFIG: AnalysisConfig = {
     magnitudeRatio: 10,
     minPositiveShare: 0.95,
     confidence: 0.6,
+  },
+  formulaInjection: {
+    confidence: 0.95,
   },
   inconsistentVariants: {
     confidence: 0.9,

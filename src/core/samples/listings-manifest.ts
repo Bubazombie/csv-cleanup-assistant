@@ -116,6 +116,15 @@ export const LISTINGS_MANIFEST: readonly PlantedProblem[] = [
   },
   {
     handledBy: "rules",
+    line: 30,
+    column: "address",
+    problem: "a HYPERLINK formula that spreadsheet apps would run",
+    detector: "formula-injection",
+    kind: "suspicious",
+    fix: `'=HYPERLINK("https://example.com/listings/CO-1029","5324 Bristlecone St")`,
+  },
+  {
+    handledBy: "rules",
     line: 31,
     column: "agent_email",
     problem: "email in mixed case",
@@ -305,6 +314,16 @@ export const LISTINGS_MANIFEST: readonly PlantedProblem[] = [
     detector: "phone-format",
     kind: "format",
     fix: null,
+  },
+  {
+    handledBy: "rules",
+    line: 62,
+    column: "agent_phone",
+    problem:
+      "the same phone starts with +, so spreadsheet apps would read it as a formula",
+    detector: "formula-injection",
+    kind: "suspicious",
+    fix: "'+1 970 555 0194",
   },
   {
     handledBy: "rules",

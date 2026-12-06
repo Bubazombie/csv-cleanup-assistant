@@ -96,7 +96,7 @@ describe("the listings sample", () => {
       .map((row) => row.line)
       .filter((line) => !plantedLines.has(line));
 
-    expect(cleanLines).toHaveLength(39);
+    expect(cleanLines).toHaveLength(38);
     expect(
       found.filter(
         (issue) => issue.line !== undefined && cleanLines.includes(issue.line),

@@ -27,7 +27,7 @@ CO-1025,01383424,6644 Maple St,Littleton,CO,80120,308500,1,1,850,363,1990,Sold,2
 CO-1026,00525312,2396 Kestrel St,Littleton,CO,80120,370500,2,1.5,1300,285,2016,Sold,2025-05-13,Priya Raman,priya.raman@example.com,303-555-0153
 CO-1027,01346368,5564 Maple St,Arvada,CO,80002,1012000,4,2.5,2850,355,1968,Active,2025-03-05,Rosa Delgado-Whitfield,rosa.delgado@example.com,(303) 555-0167
 CO-1028,07829888,8596 Bristlecone St,Arvada,CO,80002,513000,45,2,1900,270,1962,Pending,2025-01-21,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
-CO-1029,00451200,5324 Bristlecone St,Littleton,CO,80120,787500,3,2,2250,350,1974,Active,2025-09-25,Dev Okafor,dev.okafor@example.com,(720) 555-0118
+CO-1029,00451200,"=HYPERLINK(""https://example.com/listings/CO-1029"",""5324 Bristlecone St"")",Littleton,CO,80120,787500,3,2,2250,350,1974,Active,2025-09-25,Dev Okafor,dev.okafor@example.com,(720) 555-0118
 CO-1030,03816448,2892 Kestrel St,Littleton,CO,80120,1288500,5,3.5,3400,379,1982,Active,2025-04-05,Rosa Delgado-Whitfield,Rosa.Delgado@Example.com,(303) 555-0167
 CO-1031,03810816,4988 Kestrel St,Arvada,CO,80002,505500,2,1.5,1600,316,1982,Sold,2025-06-21,Dev Okafor,dev.okafor@example.com,(720) 555-0118
 CO-1006,02325376,2132 Kestrel St,Littleton,CO,80120,1042000,4,2.5,3350,311,1966,Active,2025-07-09,Elliot Achebe,elliot.achebe@example.com,(720) 555-0176
