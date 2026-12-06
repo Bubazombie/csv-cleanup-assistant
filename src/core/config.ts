@@ -20,6 +20,11 @@ export type AnalysisConfig = {
     readonly minDominantLengthShare: number;
     readonly confidence: number;
   };
+  readonly contacts: {
+    /** Format checks for emails and phones are patterns, not delivery tests. */
+    readonly invalidConfidence: number;
+    readonly phoneFixConfidence: number;
+  };
   readonly outliers: {
     /** Fewer numbers than this say too little about what is typical. */
     readonly minSampleSize: number;
@@ -79,6 +84,10 @@ export const ANALYSIS_CONFIG: AnalysisConfig = {
     minDigitShare: 0.9,
     minDominantLengthShare: 0.8,
     confidence: 0.9,
+  },
+  contacts: {
+    invalidConfidence: 0.9,
+    phoneFixConfidence: 0.95,
   },
   outliers: {
     minSampleSize: 8,
