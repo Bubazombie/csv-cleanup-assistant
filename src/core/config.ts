@@ -52,6 +52,14 @@ export type AnalysisConfig = {
     readonly minScore: number;
     readonly maxPairs: number;
   };
+  readonly modelFindings: {
+    /** A derivation is trusted only if it reproduces the stored value in this share of complete rows. */
+    readonly derivationMinAgreement: number;
+    /** Fewer complete rows than this cannot show that a derivation holds. */
+    readonly derivationMinCheckedRows: number;
+    /** A validation rule that flags more rows than this describes the data, not errors in it. */
+    readonly validationMaxFlaggedShare: number;
+  };
   readonly profile: {
     readonly topValueCount: number;
     /** A typed column needs at least this share of its non-missing values to match the type. */
@@ -119,6 +127,11 @@ export const ANALYSIS_CONFIG: AnalysisConfig = {
     maxBlockSize: 20,
     minScore: 0.75,
     maxPairs: 50,
+  },
+  modelFindings: {
+    derivationMinAgreement: 0.9,
+    derivationMinCheckedRows: 5,
+    validationMaxFlaggedShare: 0.1,
   },
   profile: {
     topValueCount: 5,

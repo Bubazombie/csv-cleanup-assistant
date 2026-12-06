@@ -48,3 +48,30 @@ export function checkRowCount(
     ? err({ kind: "too-many-rows", limit: limits.maxDataRows, actual: rows })
     : ok(rows);
 }
+
+/**
+ * Caps on what one model analysis request carries, enforced by the input builders in the
+ * browser and by the route handlers. They keep each request small, quick and cheap.
+ */
+export type AnalysisRequestLimits = {
+  readonly maxRequestBytes: number;
+  readonly maxColumns: number;
+  /** Distinct values sent per categorical column, most frequent first. */
+  readonly maxDistinctValues: number;
+  /** Longer values are left out of value lists and shortened in candidate pairs. */
+  readonly maxValueLength: number;
+  readonly maxTopValues: number;
+  readonly maxPairs: number;
+  /** Findings accepted in one model response. */
+  readonly maxFindings: number;
+};
+
+export const ANALYSIS_REQUEST_LIMITS: AnalysisRequestLimits = {
+  maxRequestBytes: 512 * 1024,
+  maxColumns: LIMITS.maxColumns,
+  maxDistinctValues: 40,
+  maxValueLength: 100,
+  maxTopValues: 5,
+  maxPairs: 30,
+  maxFindings: 200,
+};
