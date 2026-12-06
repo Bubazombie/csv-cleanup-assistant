@@ -6,6 +6,10 @@ export type AnalysisConfig = {
     /** Below 1 because a token such as NA can be a real value, like North America. */
     readonly placeholderConfidence: number;
   };
+  readonly inconsistentVariants: {
+    /** Variants with one fingerprint almost always mean the same; the most common one may still be wrong. */
+    readonly confidence: number;
+  };
   readonly profile: {
     readonly topValueCount: number;
     /** A typed column needs at least this share of its non-missing values to match the type. */
@@ -38,6 +42,9 @@ export const ANALYSIS_CONFIG: AnalysisConfig = {
       "?",
     ],
     placeholderConfidence: 0.9,
+  },
+  inconsistentVariants: {
+    confidence: 0.9,
   },
   profile: {
     topValueCount: 5,

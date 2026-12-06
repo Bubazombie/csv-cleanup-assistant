@@ -22,3 +22,14 @@ export function listInWords(words: readonly string[]): string {
   if (words.length <= 1) return words.join("");
   return `${words.slice(0, -1).join(", ")} and ${words.at(-1) ?? ""}`;
 }
+
+/**
+ * A key that ignores letter case, spacing and punctuation, so "Active", " active" and
+ * "ACTIVE." collide while "ACT" and "Active" do not.
+ */
+export function fingerprint(value: string): string {
+  return value
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\s\p{P}\p{S}]+/gu, "");
+}
