@@ -15,11 +15,17 @@ Web app that takes a CSV upload, finds data-quality problems (duplicates, incons
 ## Commands
 
 - `npm run dev`: development server
-- `npm run check`: format check, lint, typecheck, unit and integration tests. Must pass before every commit.
+- `npm run check`: format check, lint, typecheck, unit and integration tests with coverage thresholds. Must pass before every commit.
 - `npm run test`: unit and integration tests (Vitest)
+- `npm run test:watch`: unit and integration tests in watch mode
+- `npm run test:coverage`: unit and integration tests with coverage thresholds
 - `npm run test:e2e`: end-to-end tests (Playwright, fake AI adapter)
+- `npm run lint`: ESLint
+- `npm run typecheck`: generate Next.js route types, then type-check with `tsc`
 - `npm run format`: format all files (Prettier)
+- `npm run format:check`: check formatting without writing
 - `npm run build`: production build
+- `npm run start`: serve the production build
 
 Keep this list in sync with `package.json`.
 
