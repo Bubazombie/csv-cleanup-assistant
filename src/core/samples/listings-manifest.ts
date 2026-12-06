@@ -103,7 +103,7 @@ export const LISTINGS_MANIFEST: readonly PlantedProblem[] = [
     problem: "phone with dashes",
     detector: "phone-format",
     kind: "format",
-    fix: "(303) 555-0142",
+    fix: "(303) 555-0153",
   },
   {
     handledBy: "rules",
@@ -121,7 +121,7 @@ export const LISTINGS_MANIFEST: readonly PlantedProblem[] = [
     problem: "email in mixed case",
     detector: "email-format",
     kind: "format",
-    fix: "maya.lindqvist@example.com",
+    fix: "rosa.delgado@example.com",
   },
   {
     handledBy: "rules",
@@ -268,7 +268,7 @@ export const LISTINGS_MANIFEST: readonly PlantedProblem[] = [
     problem: "phone as plain digits",
     detector: "phone-format",
     kind: "format",
-    fix: "(303) 555-0167",
+    fix: "(303) 555-0185",
   },
   {
     handledBy: "rules",
