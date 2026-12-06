@@ -14,6 +14,12 @@ export type AnalysisConfig = {
     readonly fixConfidence: number;
     readonly flagConfidence: number;
   };
+  readonly leadingZeros: {
+    readonly minDigitShare: number;
+    /** The share of digit values that must have the column's usual length. */
+    readonly minDominantLengthShare: number;
+    readonly confidence: number;
+  };
   readonly outliers: {
     /** Fewer numbers than this say too little about what is typical. */
     readonly minSampleSize: number;
@@ -68,6 +74,11 @@ export const ANALYSIS_CONFIG: AnalysisConfig = {
   typeMismatch: {
     fixConfidence: 0.95,
     flagConfidence: 0.8,
+  },
+  leadingZeros: {
+    minDigitShare: 0.9,
+    minDominantLengthShare: 0.8,
+    confidence: 0.9,
   },
   outliers: {
     minSampleSize: 8,
