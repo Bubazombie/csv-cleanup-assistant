@@ -122,8 +122,8 @@ describe("profileColumns", () => {
       },
       dateSummary: null,
       formats: [
-        { format: "0", count: 3 },
-        { format: "#,##0", count: 1 },
+        { format: "0", count: 3, example: "450000" },
+        { format: "#,##0", count: 1, example: "380,000" },
       ],
       dominantFormat: "0",
       dateOrder: null,
@@ -154,8 +154,8 @@ describe("profileColumns", () => {
     expect(profile.inferredType).toBe("date");
     expect(profile.dateOrder).toBe("month-first");
     expect(profile.formats).toEqual([
-      { format: "YYYY-MM-DD", count: 3 },
-      { format: "MM/DD/YYYY", count: 2 },
+      { format: "YYYY-MM-DD", count: 3, example: "2025-03-04" },
+      { format: "MM/DD/YYYY", count: 2, example: "03/15/2025" },
     ]);
     expect(profile.dateSummary).toEqual({
       min: "2025-03-04",

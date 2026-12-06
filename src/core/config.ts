@@ -6,6 +6,14 @@ export type AnalysisConfig = {
     /** Below 1 because a token such as NA can be a real value, like North America. */
     readonly placeholderConfidence: number;
   };
+  readonly dominantType: {
+    /** Rules that compare a value with its column need the column type to cover this share. */
+    readonly minShare: number;
+  };
+  readonly typeMismatch: {
+    readonly fixConfidence: number;
+    readonly flagConfidence: number;
+  };
   readonly inconsistentVariants: {
     /** Variants with one fingerprint almost always mean the same; the most common one may still be wrong. */
     readonly confidence: number;
@@ -42,6 +50,13 @@ export const ANALYSIS_CONFIG: AnalysisConfig = {
       "?",
     ],
     placeholderConfidence: 0.9,
+  },
+  dominantType: {
+    minShare: 0.6,
+  },
+  typeMismatch: {
+    fixConfidence: 0.95,
+    flagConfidence: 0.8,
   },
   inconsistentVariants: {
     confidence: 0.9,

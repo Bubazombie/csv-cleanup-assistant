@@ -74,17 +74,6 @@ export function numberFormatLabel(format: NumberFormat): string {
   return `${format.symbol ?? ""}${format.grouped ? "#,##0" : "0"}${format.percent ? "%" : ""}`;
 }
 
-export function parseNumberFormatLabel(label: string): NumberFormat | null {
-  const match = /^([$€£]?)(#,##0|0)(%?)$/u.exec(label);
-  if (match === null) return null;
-  const [, symbol = "", digits, percent] = match;
-  return {
-    symbol: symbol === "" ? null : (symbol as CurrencySymbol),
-    grouped: digits === "#,##0",
-    percent: percent === "%",
-  };
-}
-
 /**
  * Writes a number in another format. Digits are kept as written; a fraction of only zeros is
  * dropped when asked, so 450,000.00 can become 450000 in a whole-number column.

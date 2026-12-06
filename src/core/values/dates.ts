@@ -17,8 +17,15 @@ export type DateReading =
       readonly format: string;
       /** The order this value proves on its own, such as 15/03/2025 proving day-first. */
       readonly evidence: DateOrder | null;
+      /** The column order used to read a value that is ambiguous on its own. */
+      readonly columnOrder: DateOrder | null;
     }
-  | { readonly status: "ambiguous"; readonly format: string };
+  | {
+      readonly status: "ambiguous";
+      readonly format: string;
+      readonly asMonthFirst: CalendarDate;
+      readonly asDayFirst: CalendarDate;
+    };
 
 const MONTHS = [
   "january",
@@ -98,13 +105,20 @@ function readNumericDate(
   const dayFirstLabel = `DD${separator}MM${separator}YYYY`;
 
   if (monthFirst !== null && dayFirst !== null) {
-    if (order === "month-first") return resolved(monthFirst, monthFirstLabel);
-    if (order === "day-first") return resolved(dayFirst, dayFirstLabel);
-    if (first === second)
-      return resolved(monthFirst, `${monthFirstLabel} or ${dayFirstLabel}`);
+    const columnOrder = first === second ? null : order;
+    if (order === "month-first") {
+      return resolved(monthFirst, monthFirstLabel, null, columnOrder);
+    }
+    if (order === "day-first") {
+      return resolved(dayFirst, dayFirstLabel, null, columnOrder);
+    }
+    const bothLabels = `${monthFirstLabel} or ${dayFirstLabel}`;
+    if (first === second) return resolved(monthFirst, bothLabels);
     return {
       status: "ambiguous",
-      format: `${monthFirstLabel} or ${dayFirstLabel}`,
+      format: bothLabels,
+      asMonthFirst: monthFirst,
+      asDayFirst: dayFirst,
     };
   }
   if (monthFirst !== null)
@@ -117,8 +131,11 @@ function resolved(
   date: CalendarDate | null,
   format: string,
   evidence: DateOrder | null = null,
+  columnOrder: DateOrder | null = null,
 ): DateReading | null {
-  return date === null ? null : { status: "resolved", date, format, evidence };
+  return date === null
+    ? null
+    : { status: "resolved", date, format, evidence, columnOrder };
 }
 
 function monthNumber(name: string | undefined): string | undefined {
@@ -183,4 +200,12 @@ export function toIsoDate(dayNumber: number): string {
   return new Date(Math.floor(dayNumber) * 86_400_000)
     .toISOString()
     .slice(0, 10);
+}
+
+export function formatIsoDate({ year, month, day }: CalendarDate): string {
+  return [
+    String(year),
+    String(month).padStart(2, "0"),
+    String(day).padStart(2, "0"),
+  ].join("-");
 }

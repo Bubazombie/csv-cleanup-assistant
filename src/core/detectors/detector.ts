@@ -1,8 +1,14 @@
 import { type AnalysisConfig } from "../config";
-import { type Column, type Dataset, type Row } from "../model/dataset";
+import {
+  cellValue,
+  type Column,
+  type Dataset,
+  type Row,
+} from "../model/dataset";
 import { cellKey, issueIdFor, suggestionIdFor } from "../model/ids";
 import { type Issue, type IssueKind } from "../model/issue";
 import { type ColumnProfile } from "../profile/column-profile";
+import { missingKind } from "../values/missing";
 
 export type DetectorInput = {
   readonly dataset: Dataset;
@@ -72,4 +78,17 @@ export function profiledColumns(
 /** Quotes a value for a message; tabs and line breaks are escaped so they stay visible. */
 export function quoted(value: string): string {
   return JSON.stringify(value);
+}
+
+/** The non-missing cells of a column, with their trimmed text. */
+export function presentCells(
+  input: DetectorInput,
+  column: Column,
+): { row: Row; value: string; text: string }[] {
+  return input.dataset.rows.flatMap((row) => {
+    const value = cellValue(row, column.index);
+    return missingKind(value, input.config.missing.placeholderTokens) === null
+      ? [{ row, value, text: value.trim() }]
+      : [];
+  });
 }

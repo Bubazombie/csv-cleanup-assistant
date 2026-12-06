@@ -91,10 +91,14 @@ function profileColumn(
   const texts = present.map((value) => value.trim());
   const hint = headerHint(column.name, config);
   const dateOrder = settleDateOrder(texts);
-  const classes = texts.map((text) => classifyValue(text, hint, dateOrder));
+  const classified = texts.map((text) => ({
+    text,
+    valueClass: classifyValue(text, hint, dateOrder),
+  }));
+  const classes = classified.map(({ valueClass }) => valueClass);
   const distinctCount = new Set(present).size;
   const { type, share } = inferType(classes, distinctCount, config);
-  const formats = formatsOf(classes, type);
+  const formats = formatsOf(classified, type);
 
   return {
     columnId: column.id,
@@ -140,19 +144,24 @@ function inferType(
   return { type, share: shareOf(type) };
 }
 
+/** Formats of the values that match the type, most frequent first, each with its first value. */
 function formatsOf(
-  classes: readonly ValueClass[],
+  classified: readonly { text: string; valueClass: ValueClass }[],
   type: ColumnType,
-): { format: string; count: number }[] {
-  const formats = classes.flatMap((valueClass) =>
-    valueClass.format !== null && valueMatchesType(valueClass.type, type)
-      ? [valueClass.format]
-      : [],
-  );
-  return countOccurrences(formats).map(({ value, count }) => ({
-    format: value,
-    count,
-  }));
+): ColumnProfile["formats"] {
+  const byFormat = new Map<
+    string,
+    { format: string; count: number; example: string }
+  >();
+  for (const { text, valueClass } of classified) {
+    const { format } = valueClass;
+    if (format === null || !valueMatchesType(valueClass.type, type)) continue;
+    const entry = byFormat.get(format);
+    if (entry === undefined)
+      byFormat.set(format, { format, count: 1, example: text });
+    else entry.count += 1;
+  }
+  return [...byFormat.values()].sort((a, b) => b.count - a.count);
 }
 
 function numbersIn(texts: readonly string[]): number[] {

@@ -51,7 +51,14 @@ export const ColumnProfileSchema = z.object({
   numericSummary: NumericSummarySchema.nullable(),
   dateSummary: DateSummarySchema.nullable(),
   /** Formats of the values that match the inferred type, most frequent first. */
-  formats: z.array(z.object({ format: z.string(), count: CountSchema })),
+  formats: z.array(
+    z.object({
+      format: z.string(),
+      count: CountSchema,
+      /** The first value written in this format. */
+      example: z.string(),
+    }),
+  ),
   dominantFormat: z.string().nullable(),
   dateOrder: z.enum(["month-first", "day-first"]).nullable(),
 });

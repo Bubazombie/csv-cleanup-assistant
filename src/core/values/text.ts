@@ -20,7 +20,7 @@ export function whitespaceProblems(value: string): string[] {
 /** Joins words as "a", "a and b" or "a, b and c". */
 export function listInWords(words: readonly string[]): string {
   if (words.length <= 1) return words.join("");
-  return `${words.slice(0, -1).join(", ")} and ${words.at(-1) ?? ""}`;
+  return `${words.slice(0, -1).join(", ")} and ${words.slice(-1).join("")}`;
 }
 
 /**

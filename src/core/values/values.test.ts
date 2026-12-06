@@ -10,6 +10,7 @@ import {
   looksLikePhone,
 } from "./contacts";
 import {
+  formatIsoDate,
   isValidDate,
   readDate,
   renderDate,
@@ -21,7 +22,6 @@ import {
   numberFormatLabel,
   numberFormatOf,
   parseNumber,
-  parseNumberFormatLabel,
   renderNumber,
   type ParsedNumber,
 } from "./numbers";
@@ -92,20 +92,6 @@ describe("parseNumber", () => {
 });
 
 describe("number formats", () => {
-  it("parses format labels back", () => {
-    expect(parseNumberFormatLabel("$#,##0")).toEqual({
-      symbol: "$",
-      grouped: true,
-      percent: false,
-    });
-    expect(parseNumberFormatLabel("0%")).toEqual({
-      symbol: null,
-      grouped: false,
-      percent: true,
-    });
-    expect(parseNumberFormatLabel("0.00")).toBeNull();
-  });
-
   it("renders a number in another format, keeping its digits", () => {
     const plain = { symbol: null, grouped: false, percent: false };
     expect(
@@ -169,6 +155,7 @@ describe("readDate", () => {
       date: { year: 2025, month: 3, day: 15 },
       format: "MM/DD/YYYY",
       evidence: "month-first",
+      columnOrder: null,
     });
     expect(readDate("15.03.2025", null)).toMatchObject({
       format: "DD.MM.YYYY",
@@ -180,16 +167,34 @@ describe("readDate", () => {
     expect(readDate("03/04/2025", null)).toEqual({
       status: "ambiguous",
       format: "MM/DD/YYYY or DD/MM/YYYY",
+      asMonthFirst: { year: 2025, month: 3, day: 4 },
+      asDayFirst: { year: 2025, month: 4, day: 3 },
     });
     expect(readDate("03/04/2025", "month-first")).toMatchObject({
       date: { year: 2025, month: 3, day: 4 },
       format: "MM/DD/YYYY",
       evidence: null,
+      columnOrder: "month-first",
     });
     expect(readDate("03/04/2025", "day-first")).toMatchObject({
       date: { year: 2025, month: 4, day: 3 },
       format: "DD/MM/YYYY",
     });
+  });
+
+  it("does not credit the column order for a date whose day and month are equal", () => {
+    expect(readDate("05/05/2025", "day-first")).toMatchObject({
+      format: "DD/MM/YYYY",
+      columnOrder: null,
+    });
+    expect(readDate("05/05/2025", "month-first")).toMatchObject({
+      format: "MM/DD/YYYY",
+      columnOrder: null,
+    });
+  });
+
+  it("writes calendar dates in ISO form", () => {
+    expect(formatIsoDate({ year: 2025, month: 3, day: 4 })).toBe("2025-03-04");
   });
 
   it("resolves a numeric date whose day and month are equal", () => {

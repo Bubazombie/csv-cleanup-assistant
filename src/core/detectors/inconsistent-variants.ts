@@ -1,14 +1,9 @@
-import {
-  cellValue,
-  type Column,
-  type Dataset,
-  type Row,
-} from "../model/dataset";
+import { type Column, type Row } from "../model/dataset";
 import { type Issue } from "../model/issue";
-import { missingKind } from "../values/missing";
 import { fingerprint, normalizeWhitespace } from "../values/text";
 import {
   cellIssue,
+  presentCells,
   profiledColumns,
   quoted,
   type Detector,
@@ -33,11 +28,7 @@ export const inconsistentVariants: Detector = {
 };
 
 function columnIssues(input: DetectorInput, column: Column): Issue[] {
-  const cells = categoricalCells(
-    input.dataset,
-    column,
-    input.config.missing.placeholderTokens,
-  );
+  const cells = categoricalCells(input, column);
   const canonicalByKey = canonicalVariants(cells);
   return cells.flatMap((cell) => {
     const canonical = canonicalByKey.get(cell.key);
@@ -62,14 +53,8 @@ function columnIssues(input: DetectorInput, column: Column): Issue[] {
 }
 
 /** Whitespace is normalized first so that it is reported once, by the whitespace rule. */
-function categoricalCells(
-  dataset: Dataset,
-  column: Column,
-  placeholderTokens: readonly string[],
-): Cell[] {
-  return dataset.rows.flatMap((row) => {
-    const value = cellValue(row, column.index);
-    if (missingKind(value, placeholderTokens) !== null) return [];
+function categoricalCells(input: DetectorInput, column: Column): Cell[] {
+  return presentCells(input, column).flatMap(({ row, value }) => {
     const variant = normalizeWhitespace(value);
     const key = fingerprint(variant);
     return key === "" ? [] : [{ row, value, variant, key }];
