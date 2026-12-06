@@ -23,6 +23,7 @@ import {
 } from "../analysis/run-task";
 import { type EnvError } from "../env";
 import { type AnalysisModel } from "../ai/port";
+import { PROMPTS } from "../ai/prompts";
 
 export type RouteDependencies = Omit<TaskDependencies, "model"> & {
   readonly model: () => Result<AnalysisModel, EnvError>;
@@ -55,7 +56,7 @@ export function analysisRoute<T extends AnalysisTask>(
     if (!model.ok) {
       deps.log({
         task,
-        promptVersion: "",
+        promptVersion: PROMPTS[task].version,
         durationMs: 0,
         inputTokens: null,
         outputTokens: null,

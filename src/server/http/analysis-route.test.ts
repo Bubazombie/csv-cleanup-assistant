@@ -249,7 +249,10 @@ describe("analysisRoute", () => {
     expect(response.status).toBe(503);
     await expectError(response, "not-configured");
     expect(log).toHaveBeenCalledWith(
-      expect.objectContaining({ errorCode: "not-configured" }),
+      expect.objectContaining({
+        errorCode: "not-configured",
+        promptVersion: "consistency.v1",
+      }),
     );
   });
 
