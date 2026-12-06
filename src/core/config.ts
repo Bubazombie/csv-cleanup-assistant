@@ -14,6 +14,17 @@ export type AnalysisConfig = {
     readonly fixConfidence: number;
     readonly flagConfidence: number;
   };
+  readonly outliers: {
+    /** Fewer numbers than this say too little about what is typical. */
+    readonly minSampleSize: number;
+    /** Tukey fences at this many interquartile ranges beyond the quartiles; 3 marks far-out values. */
+    readonly iqrMultiplier: number;
+    /** Catches values like a price of 1 that fences miss on skewed, positive data. */
+    readonly magnitudeRatio: number;
+    /** Zero or negative values are flagged when at least this share of values is positive. */
+    readonly minPositiveShare: number;
+    readonly confidence: number;
+  };
   readonly inconsistentVariants: {
     /** Variants with one fingerprint almost always mean the same; the most common one may still be wrong. */
     readonly confidence: number;
@@ -57,6 +68,13 @@ export const ANALYSIS_CONFIG: AnalysisConfig = {
   typeMismatch: {
     fixConfidence: 0.95,
     flagConfidence: 0.8,
+  },
+  outliers: {
+    minSampleSize: 8,
+    iqrMultiplier: 3,
+    magnitudeRatio: 10,
+    minPositiveShare: 0.95,
+    confidence: 0.6,
   },
   inconsistentVariants: {
     confidence: 0.9,
