@@ -164,6 +164,74 @@ describe("runAnalysis", () => {
     ]);
   });
 
+  it("reports each task's issues when it ends, so they can be shown at once", async () => {
+    const events: ProgressEvent[] = [];
+    const outcome = await runAnalysis({
+      dataset,
+      rules,
+      today: "2026-12-06",
+      fetch: serve(),
+      config,
+      onProgress: (event) => events.push(event),
+    });
+
+    const ended = events.flatMap((event) =>
+      "issues" in event ? event.issues.map((issue) => issue.id) : [],
+    );
+    expect(ended).toEqual(
+      outcome.issues.slice(rules.issues.length).map((issue) => issue.id),
+    );
+    const failedOrSkipped = events.filter(
+      (event) => "issues" in event && event.outcome.status !== "done",
+    );
+    expect(failedOrSkipped).toEqual([]);
+  });
+
+  it("runs only the tasks asked for, such as one tried again", async () => {
+    const fetch = serve();
+    const outcome = await runAnalysis({
+      dataset,
+      rules,
+      today: "2026-12-06",
+      fetch,
+      config,
+      tasks: ["derivations"],
+    });
+
+    expect(fetch.mock.calls.map(([url]) => url)).toEqual([
+      "/api/analysis/derivations",
+    ]);
+    expect(Object.keys(outcome.tasks)).toEqual(["derivations"]);
+    expect(outcome.issues.slice(rules.issues.length)).toEqual([
+      expect.objectContaining({ id: "ai-derivation:r7.c4" }),
+    ]);
+  });
+
+  it("reports a skipped or failed task with no issues", async () => {
+    const plain = buildDataset(["name"], [["Ann"], ["Bo"], ["Cy"]]);
+    const events: ProgressEvent[] = [];
+    await runAnalysis({
+      dataset: plain,
+      rules: runRules(plain),
+      today: "2026-12-06",
+      tasks: ["consistency", "validations"],
+      fetch: serve(() =>
+        Response.json(apiErrorBody("timeout"), { status: 504 }),
+      ),
+      onProgress: (event) => events.push(event),
+    });
+
+    expect(events).toEqual([
+      { task: "consistency", outcome: { status: "skipped" }, issues: [] },
+      { task: "validations", outcome: { status: "running" } },
+      {
+        task: "validations",
+        outcome: expect.objectContaining({ status: "failed" }),
+        issues: [],
+      },
+    ]);
+  });
+
   it("skips tasks with nothing to send", async () => {
     const plain = buildDataset(["name"], [["Ann"], ["Bo"], ["Cy"]]);
     const fetch = serve();
@@ -205,7 +273,7 @@ describe("runAnalysis", () => {
           "The analysis service is busy right now. Wait a minute and try again.",
       },
     });
-    expect(outcome.tasks.validations.status).toBe("done");
+    expect(outcome.tasks.validations?.status).toBe("done");
     expect(outcome.issues.map((issue) => issue.detector)).not.toContain(
       "ai-derivation",
     );

@@ -52,15 +52,23 @@ export type TaskOutcome =
     }
   | { readonly status: "cancelled" };
 
-export type ProgressEvent = {
-  readonly task: AnalysisTask;
-  readonly outcome: TaskOutcome | { readonly status: "running" };
-};
+/** A task started, or ended with its outcome and the Issues it adds, ready to show at once. */
+export type ProgressEvent =
+  | {
+      readonly task: AnalysisTask;
+      readonly outcome: { readonly status: "running" };
+    }
+  | {
+      readonly task: AnalysisTask;
+      readonly outcome: TaskOutcome;
+      readonly issues: readonly Issue[];
+    };
 
 export type AnalysisOutcome = {
   /** The rule Issues followed by the model Issues that add something to them. */
   readonly issues: Issue[];
-  readonly tasks: { readonly [T in AnalysisTask]: TaskOutcome };
+  /** One outcome for each task that was asked for. */
+  readonly tasks: { readonly [T in AnalysisTask]?: TaskOutcome };
   readonly dropped: number;
   readonly unreliable: number;
   readonly redundant: number;
@@ -71,6 +79,8 @@ export type RunAnalysisOptions = {
   readonly rules: RuleAnalysis;
   /** ISO date that validation rules treat as today. */
   readonly today: string;
+  /** The tasks to run, such as one that failed and is tried again. Every task by default. */
+  readonly tasks?: readonly AnalysisTask[];
   readonly fetch?: typeof globalThis.fetch;
   readonly signal?: AbortSignal;
   readonly onProgress?: (event: ProgressEvent) => void;
@@ -88,62 +98,64 @@ const CLIENT_ERROR_MESSAGES: Record<
 };
 
 /**
- * Runs the four model tasks for a dataset, in parallel, after the rules. A failed task reports
+ * Runs the model tasks for a dataset, in parallel, after the rules. A failed task reports
  * its error and the others go on; aborting the signal cancels the tasks still running. The
- * findings are checked and converted by core, then merged with the rule Issues.
+ * findings are checked and converted by core, then merged with the rule Issues, and each
+ * task reports its Issues as soon as it ends.
  */
 export async function runAnalysis(
   options: RunAnalysisOptions,
 ): Promise<AnalysisOutcome> {
   const { dataset, rules, today } = options;
   const config = options.config ?? ANALYSIS_CONFIG;
-  const inputs: { [T in AnalysisTask]: TaskInput<T> } = {
-    consistency: buildConsistencyInput(dataset, rules.profiles, config),
-    duplicates: buildDuplicatesInput(
-      dataset,
-      findNearDuplicates(dataset, config),
-    ),
-    derivations: buildDerivationsInput(dataset, rules.profiles),
-    validations: buildValidationsInput(dataset, rules.profiles, today),
+  // Built only for the tasks asked for: the near-duplicate search is the costly part.
+  const inputs: { [T in AnalysisTask]: () => TaskInput<T> } = {
+    consistency: () => buildConsistencyInput(dataset, rules.profiles, config),
+    duplicates: () =>
+      buildDuplicatesInput(dataset, findNearDuplicates(dataset, config)),
+    derivations: () => buildDerivationsInput(dataset, rules.profiles),
+    validations: () => buildValidationsInput(dataset, rules.profiles, today),
   };
   const context = { dataset, profiles: rules.profiles, config };
 
   const runTask = async <T extends AnalysisTask>(
     task: T,
   ): Promise<{ outcome: TaskOutcome; issues: Issue[] }> => {
-    const report = (outcome: TaskOutcome) => {
-      options.onProgress?.({ task, outcome });
-      return outcome;
+    const report = (outcome: TaskOutcome, issues: Issue[] = []) => {
+      options.onProgress?.({ task, outcome, issues });
+      return { outcome, issues };
     };
-    const input: TaskInput<T> = inputs[task];
-    if (isEmpty(input))
-      return { outcome: report({ status: "skipped" }), issues: [] };
+    const input: TaskInput<T> = inputs[task]();
+    if (isEmpty(input)) return report({ status: "skipped" });
     options.onProgress?.({ task, outcome: { status: "running" } });
 
     const answer = await request(task, input, options);
-    if (!answer.ok) return { outcome: report(answer.outcome), issues: [] };
+    if (!answer.ok) return report(answer.outcome);
 
     const conversion = convertFindings(task, context, input, answer.findings);
     const merged = withoutRedundant(rules.issues, conversion.issues);
-    const outcome = report({
-      status: "done",
-      usage: answer.usage,
-      counts: {
-        issues: merged.issues.length,
-        dropped: conversion.dropped,
-        unreliable: conversion.unreliable,
-        redundant: merged.redundant,
+    return report(
+      {
+        status: "done",
+        usage: answer.usage,
+        counts: {
+          issues: merged.issues.length,
+          dropped: conversion.dropped,
+          unreliable: conversion.unreliable,
+          redundant: merged.redundant,
+        },
       },
-    });
-    return { outcome, issues: merged.issues };
+      merged.issues,
+    );
   };
 
-  const results = await Promise.all(
-    ANALYSIS_TASKS.map((task) => runTask(task)),
+  const requested = ANALYSIS_TASKS.filter(
+    (task) => options.tasks === undefined || options.tasks.includes(task),
   );
-  const tasks = Object.fromEntries(
-    ANALYSIS_TASKS.map((task, index) => [task, results[index]?.outcome]),
-  ) as AnalysisOutcome["tasks"];
+  const results = await Promise.all(requested.map((task) => runTask(task)));
+  const tasks: { [T in AnalysisTask]?: TaskOutcome } = Object.fromEntries(
+    requested.map((task, index) => [task, results[index]?.outcome]),
+  );
   const counts = results.map(({ outcome }) =>
     outcome.status === "done" ? outcome.counts : null,
   );
