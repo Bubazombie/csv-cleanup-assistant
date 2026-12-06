@@ -1,0 +1,50 @@
+/** Thresholds for the deterministic analysis. Detectors receive this through their input. */
+export type AnalysisConfig = {
+  readonly missing: {
+    /** Compared after trimming and lowercasing. */
+    readonly placeholderTokens: readonly string[];
+  };
+  readonly profile: {
+    readonly topValueCount: number;
+    /** A typed column needs at least this share of its non-missing values to match the type. */
+    readonly minTypeShare: number;
+    readonly categoricalMaxDistinct: number;
+    readonly categoricalMaxDistinctRatio: number;
+    /** Header names that settle values a format alone cannot, such as 80202 or 3035550123. */
+    readonly headerHints: {
+      readonly phone: RegExp;
+      readonly postalCode: RegExp;
+      readonly identifier: RegExp;
+    };
+  };
+};
+
+export const ANALYSIS_CONFIG: AnalysisConfig = {
+  missing: {
+    placeholderTokens: [
+      "n/a",
+      "na",
+      "n.a.",
+      "#n/a",
+      "null",
+      "nil",
+      "none",
+      "nan",
+      "missing",
+      "-",
+      "--",
+      "?",
+    ],
+  },
+  profile: {
+    topValueCount: 5,
+    minTypeShare: 0.5,
+    categoricalMaxDistinct: 30,
+    categoricalMaxDistinctRatio: 0.5,
+    headerHints: {
+      phone: /phone|mobile|fax|(^|[^a-z])tel([^a-z]|$)/i,
+      postalCode: /zip|postal|postcode/i,
+      identifier: /(^|[^a-z])(id|number|no|code|key|ref)$/i,
+    },
+  },
+};
