@@ -10,7 +10,7 @@ Web app that takes a CSV upload, finds data-quality problems (duplicates, incons
 - The model never invents data. A missing value gets a suggestion only when it can be derived from other values in the same row, and the rationale says how. Otherwise it is flagged for manual review.
 - Uploaded data is never stored or logged on the server. Cell values must not appear in logs, error reports or analytics. Only the summaries the analysis needs are sent to the model provider, and the UI says so before the analysis starts.
 - The API key exists only in server-side environment variables. Never read, print or commit `.env*` files, except `.env.example`.
-- Commits, code, comments, docs and UI copy carry no tool authorship attribution: no `Co-Authored-By` trailers, no "generated with" notes. Naming the LLM provider where the product integrates it (SDK, adapter, env vars, setup docs) is fine.
+- Commits, code, comments, docs and UI copy carry no tool authorship attribution: no `Co-Authored-By` trailers, no "generated with" notes. Code comments and commit messages never name CLAUDE.md, Claude or Anthropic; refer to this file as "the agent guidelines". Naming the LLM provider where the product integrates it (SDK, adapter, env vars, setup docs) is fine.
 
 ## Commands
 
