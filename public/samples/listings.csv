@@ -1,0 +1,81 @@
+listing_id,mls_number,address,city,state,zip,list_price,bedrooms,bathrooms,sqft,price_per_sqft,year_built,status,list_date,listing_agent,agent_email,agent_phone
+CO-1001,00645888,4276 Bristlecone St,Denver,CO,80218,610500,3,2,2150,284,1952,Active,2025-03-17,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1002,06693120,2796 Maple St,Denver,CO,80205,579500,2,2,1750,331,1984,Sold,2025-03-22,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1003,03062272,6148 Bristlecone St,Arvada,CO,80002,553500,2,1.5,1550,357,1956,Pending,2025-07-21,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1004,03204224,7596 Bristlecone St,Littleton,CO,80120,641500,4,2.5,2650,242,2014,active,2025-06-05,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1005,03212864,188 Kestrel St,Denver,CO,80210,438000,2,1.5,1500,292,2020,Pending,2025-01-09,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1006,02325376,2132 Kestrel St,Littleton,CO,80120,1042000,4,2.5,3350,311,1966,Active,2025-07-09,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1007,02099072,2988 Kestrel St,Littleton,CO,80120,857500,3,2,2450,350,1978,Sold,2025-06-25,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1008,00363264,1340 Maple St,Arvada,CO,80002,426000,2,2,1200,355,1990,Active,2025-06-01,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1009,06161920,2280 Cedar Ridge Dr,Denver,CO,80202,549000,2,1.5,1700,323,2012,Pending,2025-09-13,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1010,07947392,3332 Bristlecone St,Littleton,CO,80120,1283000,4,3,3200,401,1982,ACT,2025-09-13,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1011,04299264,3852 Bristlecone St,Arvada,CO,80002,869500,3,2,2300,378,2008,Active,2025-07-09,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1012,02061056,7660 Kestrel St,Arvada,CO,80002,521500,2,2,1750,298,1978,Active,2025-01-01,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1013,02735616,6308 Bristlecone St,Littleton,CO,80120,929000,4,2.5,2700,344,1972,Sold,2025-01-13,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1014,03360768,3340 Kestrel St,Arvada,CO,80002,1076000,4,2,3300,326,2018,Sold,2025-01-25,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1015,02216960,108 Kestrel St,Denver,CO,80220,"$663,500",2,2,1550,428,1974,Sold,2025-08-25,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1016,02264704,972 Bristlecone St,Littleton,CO,80120,956500,4,3,2650,361,2018,Sold,2025-08-13,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1017,08659840,915 Aspen Ave,Littleton,CO,80120,1459000,5,3.5,3750,389,1976,Active,2025-01-01,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1018,09110912,484 Maple St,Littleton ,CO,80120,619500,3,2.5,1900,326,1954,Sold,2025-07-25,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1019,02658944,8684 Maple St,Arvada,CO,80002,251000,1,1.5,850,295,1980,Pending,2025-05-13,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1020,06134528,1276 Kestrel St,Littleton,CO,80120,278000,1,2,1000,278,2020,Pending,2025-07-21,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1021,07948544,6108 Bristlecone St,Denver,CO,80202,696000,3,2.5,1950,,1954,Active,2025-08-01,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1022,00820736,4156 Kestrel St,Arvada,CO,80002,798000,3,2.5,2000,399,1986,Sold,2025-08-25,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1023,07106944,4100 Bristlecone St,Arvada,CO,80002,296000,1,1,800,370,1998,Active,03/18/2025,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1024,01096192,8740 Maple St,Littleton,CO,80120,894000,4,2,3000,298,1966,Active,2025-09-09,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1025,01383424,6644 Maple St,Littleton,CO,80120,308500,1,1,850,363,1990,Sold,2025-04-13,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1026,00525312,2396 Kestrel St,Littleton,CO,80120,370500,2,1.5,1300,285,2016,Sold,2025-05-13,Maya Lindqvist,maya.lindqvist@example.com,303-555-0142
+CO-1027,01346368,5564 Maple St,Arvada,CO,80002,1012000,4,2.5,2850,355,1968,Active,2025-03-05,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1028,07829888,8596 Bristlecone St,Arvada,CO,80002,513000,45,2,1900,270,1962,Pending,2025-01-21,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1029,00451200,5324 Bristlecone St,Littleton,CO,80120,787500,3,2,2250,350,1974,Active,2025-09-25,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1030,03816448,2892 Kestrel St,Littleton,CO,80120,1288500,5,3.5,3400,379,1982,Active,2025-04-05,Maya Lindqvist,Maya.Lindqvist@Example.com,(303) 555-0142
+CO-1031,03810816,4988 Kestrel St,Arvada,CO,80002,505500,2,1.5,1600,316,1982,Sold,2025-06-21,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1006,02325376,2132 Kestrel St,Littleton,CO,80120,1042000,4,2.5,3350,311,1966,Active,2025-07-09,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1032,09189760,1500 Kestrel St,Arvada,CO,80002,1028000,5,3.5,3450,298,2000,ACTIVE,2025-01-25,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1033,03729536,4604 Kestrel St,Arvada,CO,80002,297500,2,2,1200,248,1988,Active,2025-05-09,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1034,04515769,1500 Maple St,Arvada,CO,80002,1,1,2,800,385,1982,Sold,2025-09-21,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1035,01512832,372 Kestrel St,Denver,CO,80205,1494500,5,3,3500,427,1990,Active,2025-01-05,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1036,06396416,8636 Kestrel St,Denver,CO,80218,575500,2,1.5,1400,411,2090,Pending,2025-09-25,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1037,03927424,4220 Maple St,Littleton,CO,80120,600500,2,1.5,1650,364,1978,Active,2025-02-17,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1038,01134208,684 Kestrel St,Arvada,CO,80002,719500,3,2,0,327,2018,Sold,2025-03-05,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1039,04521728,2340 Kestrel St,Arvada,CO,80002,217000,1,1.5,900,241,1962,Sold,2025-08-05,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1040,00018688, 6556 Bristlecone St,Arvada,CO,80002,1296000,5,2.5,3550,365,1960,Active,2025-06-25,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1041,03585408,8604 Maple St,Denver,CO,80202,942500,4,2.5,3250,290,1982,Sold,2025-06-13,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1101,04471893,2280 Cedar Ridge Drive,Denver,CO,80202,549000,2,1.5,1700,323,2012,Pending,2025-05-12,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1042,03964416,7932 Bristlecone St,Littleton,CO,80120,590500,2,N/A,1800,328,1954,Pending,2025-05-25,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1043,08071680,2300 Maple St,Arvada,CO,80002,301500,2,2,1250,241,1984,Sold,2025-05-21,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1044,7992384,8772 Kestrel St,Littleton,CO,80120,367500,2,1.5,1500,245,1982,Sold,2025-03-17,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1045,00073600,3348 Maple St,Arvada,CO,80002,880500,4,3,2850,309,2002,Active,4/7/2025,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1046,05645568,1692 Maple St,Littleton,CO,80120,500000,2,1.5,1400,357,1970,Active,2025-01-17,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1047,09360768,9820 Bristlecone St,Denver,CO,80218,447000,2,1.5,1350,331,2012,Closed,2025-08-01,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1048,00544256,7892 Bristlecone St,Littleton,CO,80120,"416,000",1,2,1050,396,1966,Sold,2025-09-25,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1049,01182464,5668 Bristlecone St,Denver,CO,80218,1241500,5,3.5,3750,331,1968,Active,2025-03-01,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1050,01616640,1164 Kestrel St,Arvada,CO,80002,996000,3,2,2600,383,,Active,2025-02-01,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1051,00831488,2916 Bristlecone St,Denver,CO,80220,963000,4,2.5,N/A,,1980,Active,2025-04-17,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1052,08131776,7260 Kestrel St,Denver,CO,80205,1148000,5,3.5,3500,328,1984,Pending,2025-05-21,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1053,03467008,4836 Maple St,Arvada,CO,80002,662500,3,2.5,2300,288,2000,Active,2025-02-01,Rosa Delgado-Whitfield,rosa.delgado@example.com,3035550167
+CO-1054,01953792,1348 Kestrel St,Littleton,CO,80120,302500,1,1.5,800,378,1998,Active,2025-02-01,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1055,05179648,5532 Kestrel St,Arvada,CO,80002,230500,1,1.5,800,288,1982,Sold,2025-08-01,Tomasz  Brennan,tomasz.brennan@example.com,(970) 555-0129
+CO-1056,01413632,6084 Kestrel St,arvada,CO,80002,517000,2,1.5,1600,323,1982,Active,2025-06-01,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1057,03261312,9164 Kestrel St,Arvada,CO,80002,1024000,4,2.5,3200,320,1954,Sold,2025-02-17,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1058,06759168,2308 Kestrel St,Littleton,CO,80120,696000,3,2,2000,348,1970,Active,2025-05-01,Dev Okafor,dev.okafor@example,(720) 555-0118
+CO-1059,06755456,884 Maple St,Arvada,CO,80002,494000,3,2,2050,241,1970,Active,2025-07-01,Dev Okafor,dev.okafor@example.com,+1 720 555 0118
+CO-1060,06963648,1668 Maple St,Littleton,CO,80120,802500,3,2,2500,321,1992,Sold,2025-02-01,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1061,01625984,524 Kestrel St,Arvada,CO,80002,764000,4,2,2950,259,1994,Active,2025/04/02,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1062,03506816,324 Kestrel St,Littleton,CO,80120,430500,2,2,1450,297,1954,Sold.,2025-08-01,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1063,09991552,9804 Maple St,Arvada,CO,80002,515000,2,2,1800,286,1974,Active,2025-02-17,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1102,05093318,915 Aspen Avenue,Littleton,CO,80120,1459000,5,3.5,3750,389,1976,Active,2025-06-03,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1064,02903168,4932 Maple St,Arvada,CO,80002,"$583,000.00",2,2,1550,376,2016,Pending,2025-04-17,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1065,06879296,3356 Kestrel St,Littleton,co,80120,476000,2,2,1700,280,1994,Active,2025-03-17,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1066,09635584,6436 Bristlecone St,Denver,Colorado,80210,1560500,5,2.5,3400,459,1996,Sold,2025-02-22,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1067,01395584,3116 Kestrel St,Ft Collins,CO,80220,1001000,5,3,3600,278,1952,Active,2025-09-21,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1068,420352,1764 Kestrel St,Arvada,CO,80002,227000,1,1.5,950,239,1990,Pending,2025-07-13,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1069,03274752,3820 Kestrel St,Arvada,CO,80002,955000,3,2,2500,382,1962,Active,"Mar 21, 2025",Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1070,02563072,6196 Kestrel St,Littleton,CO,80120,330000,2,2,1150,287,1970,Active,2025-02-05,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1071,05372544,6772 Maple St,Denver,CO,80205,888500,4,2,2750,323,1992,Sold,2025-06-09,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1072,04529408,5612 Bristlecone St,Denver,CO,80210,518500,2,1.5,1300,399,1970,ACT,2025-04-21,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1073,02383360,2548 Kestrel St,Arvada,CO,80002,290500,1,2,850,342,1996,Sold,2025-06-13,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1074,05923264,9020 Maple St,Arvada,CO,80002,721000,4,2,2650,272,2006,Sold,2025-08-25,Maya Lindqvist,maya.lindqvist@example.com,
+CO-1075,07076608,204 Kestrel St,Denver,CO,80218,723000,2,1.5,1750,413,1964,Active,2025-08-05,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1076,04298496,8716 Kestrel St,Littleton,CO,80120,765500,4,2.5,3050,251,1982,Active,2025-06-09,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142
+CO-1013,02735616,6308 Bristlecone St,Littleton,CO,80120,929000,4,2.5,2700,344,1972,Sold,2025-01-13,Maya Lindqvist,maya.lindqvist@example.com,(303) 555-0142

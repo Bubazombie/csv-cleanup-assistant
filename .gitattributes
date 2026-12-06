@@ -1,4 +1,6 @@
 * text=auto eol=lf
+# Sample data is kept byte for byte, including its CRLF line endings.
+*.csv -text
 *.ico binary
 *.png binary
 *.jpg binary
