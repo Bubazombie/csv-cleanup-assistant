@@ -1,8 +1,13 @@
 import "server-only";
 
+/** Where the prices below come from, and when they were last checked there. */
+export const PRICING_SOURCE = {
+  url: "https://platform.claude.com/docs/en/about-claude/pricing",
+  checkedOn: "2026-12-06",
+} as const;
+
 /**
- * Prices in USD per million tokens, from the model provider's pricing page
- * (https://platform.claude.com/docs/en/about-claude/pricing), checked on 2026-12-06.
+ * Prices in USD per million tokens, from the model provider's pricing page.
  * Used only by the manual live check to estimate what a run costs.
  */
 export const MODEL_PRICES: Readonly<

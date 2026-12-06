@@ -26,7 +26,7 @@ import {
 } from "@/server/ai/anthropic-adapter";
 import { AI_CONFIG } from "@/server/ai/config";
 import { type ModelResult } from "@/server/ai/port";
-import { estimateCost } from "@/server/ai/pricing";
+import { PRICING_SOURCE, estimateCost } from "@/server/ai/pricing";
 import { readAiEnv } from "@/server/env";
 
 async function main(): Promise<number> {
@@ -113,7 +113,9 @@ async function main(): Promise<number> {
     if (cost === null) failures += 1;
     else totalCost += cost;
   }
-  console.log(`\nEstimated total cost: $${totalCost.toFixed(4)}`);
+  console.log(
+    `\nEstimated total cost: $${totalCost.toFixed(4)}, at the prices on ${PRICING_SOURCE.url} as of ${PRICING_SOURCE.checkedOn}.`,
+  );
   return failures === 0 ? 0 : 1;
 }
 
