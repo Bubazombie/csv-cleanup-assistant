@@ -3,9 +3,9 @@ import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { jsonSchemaOutputFormat } from "@anthropic-ai/sdk/helpers/json-schema";
 import {
-  type BetaMessage,
+  type Message,
   type MessageCreateParamsNonStreaming,
-} from "@anthropic-ai/sdk/resources/beta/messages/messages";
+} from "@anthropic-ai/sdk/resources/messages/messages";
 
 import {
   ANALYSIS_TASKS,
@@ -23,14 +23,11 @@ import {
 } from "./port";
 import { PROMPTS } from "./prompts";
 
-/** Opts in to a server-side retry on another model when the requested one declines. */
-const FALLBACK_BETA = "server-side-fallback-2026-07-01";
-
 /** The one SDK call the adapter makes; tests pass a stub. */
 export type CreateMessage = (
   body: MessageCreateParamsNonStreaming,
   options: { signal: AbortSignal; timeout: number },
-) => Promise<BetaMessage>;
+) => Promise<Message>;
 
 export type AnthropicSettings = {
   readonly model: string;
@@ -44,7 +41,7 @@ export function createMessageWithSdk(apiKey: string): CreateMessage {
     maxRetries: AI_CONFIG.maxRetries,
     logLevel: "off",
   });
-  return (body, options) => client.beta.messages.create(body, options);
+  return (body, options) => client.messages.create(body, options);
 }
 
 /**
@@ -96,8 +93,6 @@ export function requestFor<T extends AnalysisTask>(
       effort: AI_CONFIG.effort,
       format: { type: "json_schema", schema: OUTPUT_SCHEMAS[task] },
     },
-    betas: [FALLBACK_BETA],
-    fallbacks: "default",
   };
 }
 
@@ -108,7 +103,7 @@ async function runTask<T extends AnalysisTask>(
   input: TaskInput<T>,
   signal: AbortSignal,
 ): Promise<ModelResult<T>> {
-  let message: BetaMessage;
+  let message: Message;
   try {
     message = await create(requestFor(settings.model, task, input), {
       signal,

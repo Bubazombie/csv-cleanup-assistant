@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { readFileSync } from "node:fs";
 import Anthropic from "@anthropic-ai/sdk";
-import { type BetaMessage } from "@anthropic-ai/sdk/resources/beta/messages/messages";
+import { type Message } from "@anthropic-ai/sdk/resources/messages/messages";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -39,17 +39,17 @@ function inputFor<T extends AnalysisTask>(task: T): TaskInput<T> {
   ) as TaskInput<T>;
 }
 
-function recorded(task: AnalysisTask): BetaMessage {
-  return fixture(`${task}.response.json`) as BetaMessage;
+function recorded(task: AnalysisTask): Message {
+  return fixture(`${task}.response.json`) as Message;
 }
 
-function withText(text: string, overrides: Partial<BetaMessage> = {}) {
+function withText(text: string, overrides: Partial<Message> = {}) {
   const message = recorded("consistency");
   return {
     ...message,
     content: [{ type: "text", text, citations: null }],
     ...overrides,
-  } as BetaMessage;
+  } as Message;
 }
 
 async function run<T extends AnalysisTask>(
@@ -99,7 +99,7 @@ function unsupportedKeywords(schema: unknown, path = "$"): string[] {
 }
 
 describe("the request", () => {
-  it("sends the prompt, the structured output schema, low effort and the fallback opt-in", () => {
+  it("sends the prompt, the structured output schema, and low effort to the configured model only", () => {
     const input = inputFor("consistency");
     const request = requestFor("claude-sonnet-5-5", "consistency", input);
 
@@ -117,8 +117,6 @@ describe("the request", () => {
         effort: "low",
         format: { type: "json_schema", schema: outputSchemaFor("consistency") },
       },
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
     });
   });
 
@@ -301,7 +299,8 @@ describe("createMessageWithSdk", () => {
     const [url, init] = fetch.mock.calls[2] ?? [];
     expect(String(url)).toMatch(/\/v1\/messages$/);
     const sent = new Headers(init?.headers);
-    expect(sent.get("anthropic-beta")).toBe("server-side-fallback-2026-07-01");
+    expect(sent.get("anthropic-beta")).toBeNull();
+    expect(JSON.parse(String(init?.body))).not.toHaveProperty("fallbacks");
     expect(sent.get("authorization")).toBe("Bearer test-key");
     expect(sent.get("x-stainless-retry-count")).toBe("2");
   });
