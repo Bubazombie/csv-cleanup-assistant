@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { ANALYSIS_CONFIG } from "../config";
+import { profileColumns } from "../profile/profile-columns";
 import { buildDataset, rowAt } from "../testing/build-dataset";
 import { DatasetSchema, cellValue } from "./dataset";
 import { IssueSchema, type Issue } from "./issue";
@@ -184,6 +186,7 @@ describe("SessionSchema", () => {
     fileName: "listings.csv",
     fileBytes: 1200,
     dataset,
+    profiles: profileColumns(dataset, ANALYSIS_CONFIG),
     issues: [flagOnlyIssue],
     checks: {
       consistency: { status: "done", found: 0 },

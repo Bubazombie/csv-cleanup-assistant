@@ -1,6 +1,7 @@
 import * as z from "zod";
 
 import { AnalysisTaskSchema } from "../analysis/tasks";
+import { ColumnProfileSchema } from "../profile/column-profile";
 import { DatasetSchema } from "./dataset";
 import { IssueSchema } from "./issue";
 import { DecisionSchema, ManualEditSchema, ReviewMarkSchema } from "./review";
@@ -21,6 +22,8 @@ export const SessionSchema = z.object({
   /** The size of the file as opened, in bytes. */
   fileBytes: z.int().nonnegative(),
   dataset: DatasetSchema,
+  /** Saved so a restored review shows column types without profiling the data again. */
+  profiles: z.array(ColumnProfileSchema),
   /** The rule Issues and the model Issues found so far, in review order. */
   issues: z.array(IssueSchema),
   checks: z.record(AnalysisTaskSchema, CheckStateSchema),
