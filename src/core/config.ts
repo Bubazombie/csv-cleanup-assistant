@@ -3,6 +3,8 @@ export type AnalysisConfig = {
   readonly missing: {
     /** Compared after trimming and lowercasing. */
     readonly placeholderTokens: readonly string[];
+    /** Below 1 because a token such as NA can be a real value, like North America. */
+    readonly placeholderConfidence: number;
   };
   readonly profile: {
     readonly topValueCount: number;
@@ -35,6 +37,7 @@ export const ANALYSIS_CONFIG: AnalysisConfig = {
       "--",
       "?",
     ],
+    placeholderConfidence: 0.9,
   },
   profile: {
     topValueCount: 5,
