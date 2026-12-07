@@ -25,6 +25,11 @@ import {
   whereIs,
 } from "./review-copy";
 
+/** How a review begins: from a file just opened, or from the review saved in this browser. */
+export type ReviewOrigin =
+  | { readonly kind: "fresh"; readonly file: OpenedFile }
+  | { readonly kind: "restored"; readonly session: Session };
+
 export type KindFilter = "all" | IssueKind;
 export type PaneView = "issues" | "table";
 
