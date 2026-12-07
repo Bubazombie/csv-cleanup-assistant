@@ -29,9 +29,15 @@ export function browserServices(): Services {
     },
     fetch: (...args) => globalThis.fetch(...args),
     sessionStore: createSessionStore(),
-    today: () => new Date().toISOString().slice(0, 10),
+    today: () => localDate(new Date()),
     download: downloadText,
   };
+}
+
+/** The user's calendar date, not UTC's: late in the evening they differ. */
+export function localDate(date: Date): string {
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
 /** Saves text as a file through a temporary link; the data never leaves the browser. */

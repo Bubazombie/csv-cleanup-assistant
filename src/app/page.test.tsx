@@ -4,12 +4,15 @@ import { expect, test } from "vitest";
 
 import Home from "./page";
 
-test("renders the main landmark and the page heading", () => {
+test("renders the start screen in its main landmark", () => {
   render(<Home />);
 
   expect(screen.getByRole("main")).toBeInTheDocument();
   expect(
-    screen.getByRole("heading", { level: 1, name: "CSV Cleanup Assistant" }),
+    screen.getByRole("heading", {
+      level: 1,
+      name: "Proofread a CSV before anyone relies on it.",
+    }),
   ).toBeInTheDocument();
 });
 
