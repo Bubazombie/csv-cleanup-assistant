@@ -219,6 +219,38 @@ describe("ReviewScreen", () => {
     expect(await checksDone()).toBeInTheDocument();
   });
 
+  it("explains a check turned away by the edge rate limit, with Try again", async () => {
+    const answers = fakeFetch(AI_FINDINGS);
+    const fetch: typeof globalThis.fetch = (url, init) =>
+      String(url).endsWith("validations")
+        ? Promise.resolve(
+            new Response("<html><body>Too Many Requests</body></html>", {
+              status: 429,
+              headers: { "content-type": "text/html" },
+            }),
+          )
+        : answers(url, init);
+    const { announce } = renderReview({ services: { fetch } });
+
+    const message =
+      "Too many checks were run from your network in the last few minutes. Wait a few minutes, then try again.";
+    const checks = await screen.findByRole("list", { name: "AI checks" });
+    const failed = (await within(checks).findByText(message)).closest("li");
+    if (failed === null) throw new Error("no item for the failed check");
+    expect(failed).toHaveTextContent("Impossible values");
+    expect(
+      within(failed).getByRole("button", {
+        name: "Try again: Impossible values check",
+      }),
+    ).toBeInTheDocument();
+    expect(announce).toHaveBeenCalledWith(
+      `Impossible values check could not finish. ${message}`,
+    );
+    expect(
+      announce.mock.calls.filter(([text]) => String(text).includes(message)),
+    ).toHaveLength(1);
+  });
+
   it("accepts a change, moves to the next issue and announces it", async () => {
     const { user, announce } = renderReview();
     await checksDone();

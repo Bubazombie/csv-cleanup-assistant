@@ -334,6 +334,67 @@ describe("runAnalysis", () => {
     expect(outcome.issues).toEqual(rules.issues);
   });
 
+  it.each([
+    [
+      "an HTML page",
+      () =>
+        new Response("<html><body>429 Too Many Requests</body></html>", {
+          status: 429,
+          headers: { "content-type": "text/html" },
+        }),
+    ],
+    ["plain text", () => new Response("Too Many Requests", { status: 429 })],
+    ["an empty body", () => new Response(null, { status: 429 })],
+    [
+      "JSON in another shape",
+      () => Response.json({ message: "Rate limit exceeded" }, { status: 429 }),
+    ],
+    [
+      "JSON with an error code the app does not define",
+      () =>
+        Response.json(
+          { error: { code: "too_many_requests", message: "Slow down." } },
+          { status: 429 },
+        ),
+    ],
+    [
+      "an app error that the app never sends with 429",
+      () => Response.json(apiErrorBody("timeout"), { status: 429 }),
+    ],
+  ])("reports a 429 with %s as the edge rate limit", async (_body, answer) => {
+    const outcome = await runAnalysis({
+      dataset,
+      rules,
+      today: "2026-12-06",
+      fetch: serve(answer),
+      tasks: ["validations"],
+    });
+
+    expect(outcome.tasks.validations).toEqual({
+      status: "failed",
+      error: {
+        code: "edge-rate-limited",
+        message:
+          "Too many checks were run from your network in the last few minutes. Wait a few minutes, then try again.",
+      },
+    });
+  });
+
+  it("reports an unreadable answer with another error status as unexpected", async () => {
+    const outcome = await runAnalysis({
+      dataset,
+      rules,
+      today: "2026-12-06",
+      fetch: serve(() => new Response("Service Unavailable", { status: 503 })),
+      tasks: ["validations"],
+    });
+
+    expect(outcome.tasks.validations).toMatchObject({
+      status: "failed",
+      error: { code: "unexpected-response" },
+    });
+  });
+
   it("cancels the tasks still running when the signal aborts", async () => {
     const controller = new AbortController();
     const fetch = vi.fn<typeof globalThis.fetch>(

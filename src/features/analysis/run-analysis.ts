@@ -21,14 +21,20 @@ import {
   findNearDuplicates,
   type NearDuplicatePair,
 } from "@/core/near-duplicates/find-near-duplicates";
-import { ApiErrorBodySchema, type ApiErrorCode } from "@/lib/api-error";
+import {
+  API_ERROR_STATUS,
+  ApiErrorBodySchema,
+  type ApiErrorCode,
+} from "@/lib/api-error";
 
 export type TaskErrorCode =
   | ApiErrorCode
   /** The request never reached the server, or its answer never arrived. */
   | "network-error"
   /** The server answered with something the client cannot read. */
-  | "unexpected-response";
+  | "unexpected-response"
+  /** The hosting platform's firewall turned the request away before it reached the app. */
+  | "edge-rate-limited";
 
 export type TaskCounts = {
   /** Issues the task added after leaving out redundant ones. */
@@ -103,6 +109,8 @@ const CLIENT_ERROR_MESSAGES: Record<
     "Could not reach the analysis service. Check your connection and try again.",
   "unexpected-response":
     "The analysis service sent an answer this page could not read. Reload the page and try again.",
+  "edge-rate-limited":
+    "Too many checks were run from your network in the last few minutes. Wait a few minutes, then try again.",
 };
 
 /**
@@ -228,6 +236,11 @@ async function request<T extends AnalysisTask>(
 
   if (status !== 200) {
     const error = ApiErrorBodySchema.safeParse(body);
+    // The hosting firewall answers 429 itself, in a format of its own, before the app sees
+    // the request; a 429 counts as the app's only when it carries the app's code for that status.
+    const fromApp =
+      error.success && API_ERROR_STATUS[error.data.error.code] === status;
+    if (status === 429 && !fromApp) return clientFailure("edge-rate-limited");
     return error.success
       ? failed(error.data.error.code, error.data.error.message)
       : clientFailure("unexpected-response");
