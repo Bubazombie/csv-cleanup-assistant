@@ -17,7 +17,10 @@ import { ANALYSIS_CONFIG, type AnalysisConfig } from "@/core/config";
 import { type RuleAnalysis } from "@/core/detectors/run-rules";
 import { type Dataset } from "@/core/model/dataset";
 import { type Issue } from "@/core/model/issue";
-import { findNearDuplicates } from "@/core/near-duplicates/find-near-duplicates";
+import {
+  findNearDuplicates,
+  type NearDuplicatePair,
+} from "@/core/near-duplicates/find-near-duplicates";
 import { ApiErrorBodySchema, type ApiErrorCode } from "@/lib/api-error";
 
 export type TaskErrorCode =
@@ -79,6 +82,11 @@ export type RunAnalysisOptions = {
   readonly rules: RuleAnalysis;
   /** ISO date that validation rules treat as today. */
   readonly today: string;
+  /**
+   * Near-duplicate pairs found earlier, such as in a worker: the search is the costly part of
+   * building the inputs. Found here when left out.
+   */
+  readonly nearDuplicates?: readonly NearDuplicatePair[];
   /** The tasks to run, such as one that failed and is tried again. Every task by default. */
   readonly tasks?: readonly AnalysisTask[];
   readonly fetch?: typeof globalThis.fetch;
@@ -112,7 +120,10 @@ export async function runAnalysis(
   const inputs: { [T in AnalysisTask]: () => TaskInput<T> } = {
     consistency: () => buildConsistencyInput(dataset, rules.profiles, config),
     duplicates: () =>
-      buildDuplicatesInput(dataset, findNearDuplicates(dataset, config)),
+      buildDuplicatesInput(
+        dataset,
+        options.nearDuplicates ?? findNearDuplicates(dataset, config),
+      ),
     derivations: () => buildDerivationsInput(dataset, rules.profiles),
     validations: () => buildValidationsInput(dataset, rules.profiles, today),
   };

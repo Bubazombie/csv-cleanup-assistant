@@ -232,6 +232,20 @@ describe("runAnalysis", () => {
     ]);
   });
 
+  it("uses near-duplicate pairs found earlier instead of searching again", async () => {
+    const fetch = serve();
+    await runAnalysis({
+      dataset,
+      rules,
+      today: "2026-12-06",
+      fetch,
+      tasks: ["duplicates"],
+      nearDuplicates: [],
+    });
+
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   it("skips tasks with nothing to send", async () => {
     const plain = buildDataset(["name"], [["Ann"], ["Bo"], ["Cy"]]);
     const fetch = serve();
