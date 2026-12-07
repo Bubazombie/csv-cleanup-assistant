@@ -1,4 +1,5 @@
 import "@testing-library/jest-dom/vitest";
+import "fake-indexeddb/auto";
 import type {} from "@chialab/vitest-axe/matchers";
 import axeMatchers from "@chialab/vitest-axe";
 import { cleanup } from "@testing-library/react";
