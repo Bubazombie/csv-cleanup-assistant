@@ -7,8 +7,8 @@ import {
 } from "../model/review";
 import { err, ok, type Result } from "@/lib/result";
 
-import { findSuggestionConflicts } from "./conflicts";
-import { issueStatuses } from "./issue-status";
+import { findSuggestionConflicts, type SuggestionConflict } from "./conflicts";
+import { issueStatuses, type IssueStatus } from "./issue-status";
 
 /** Everything the user decided, kept apart from the immutable dataset. */
 export type ReviewLayer = {
@@ -147,17 +147,20 @@ export function reopenIssue(
 
 /**
  * The open Issues among the given ones whose suggestion can be accepted together. Suggestions
- * that compete for a cell with another open suggestion are left for the user to choose.
+ * that compete for a cell with another open suggestion are left for the user to choose. Pass
+ * the statuses and conflicts when they are already at hand: computing them again is the
+ * costly part on a large file.
  */
 export function bulkAcceptable(
   issues: readonly Issue[],
   review: ReviewLayer,
   shownIds: readonly string[],
+  statuses: ReadonlyMap<string, IssueStatus> = issueStatuses(issues, review),
+  conflicts: readonly SuggestionConflict[] = findSuggestionConflicts(issues),
 ): string[] {
-  const statuses = issueStatuses(issues, review);
   const decided = new Set(review.decisions.map((d) => d.suggestionId));
   const contested = new Set(
-    findSuggestionConflicts(issues).flatMap(({ suggestionIds }) => {
+    conflicts.flatMap(({ suggestionIds }) => {
       const open = suggestionIds.filter((id) => !decided.has(id));
       return open.length > 1 ? open : [];
     }),
@@ -175,12 +178,12 @@ export function bulkAcceptable(
   });
 }
 
-/** The resolution of every Issue, or null for those still open. */
+/** The resolution of every Issue, or null for those still open; statuses as for bulkAcceptable. */
 export function issueResolutions(
   issues: readonly Issue[],
   review: ReviewLayer,
+  statuses: ReadonlyMap<string, IssueStatus> = issueStatuses(issues, review),
 ): Map<string, Resolution | null> {
-  const statuses = issueStatuses(issues, review);
   const decisions = new Map(
     review.decisions.map((decision) => [decision.suggestionId, decision]),
   );
@@ -188,7 +191,7 @@ export function issueResolutions(
     review.manualEdits.map((edit) => [cellKey(edit.cell), edit.value]),
   );
   const chosenCells = new Set(
-    issues.flatMap(({ suggestion }) => {
+    (review.decisions.length === 0 ? [] : issues).flatMap(({ suggestion }) => {
       if (suggestion?.change.type !== "set-cell") return [];
       const decision = decisions.get(suggestion.id);
       return decision === undefined || decision.status === "rejected"

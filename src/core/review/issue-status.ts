@@ -32,7 +32,10 @@ export function issueStatuses(
     issues.map((issue): [string, IssueStatus] => {
       if (issue.suggestion !== null && decided.has(issue.suggestion.id))
         return [issue.id, "decided"];
-      if (issue.cells.some((cell) => editedCells.has(cellKey(cell))))
+      if (
+        editedCells.size > 0 &&
+        issue.cells.some((cell) => editedCells.has(cellKey(cell)))
+      )
         return [issue.id, "edited"];
       if (issue.suggestion === null && marked.has(issue.id))
         return [issue.id, "reviewed"];

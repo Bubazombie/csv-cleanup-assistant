@@ -257,7 +257,8 @@ function approvedChanges(
   });
 
   const issueKindByCell = new Map<string, IssueKind>();
-  for (const issue of issues) {
+  // Only manual edits need it, and walking every cell of every issue is costly at the limits.
+  for (const issue of manualEdits.length === 0 ? [] : issues) {
     for (const cell of issue.cells) {
       if (!issueKindByCell.has(cellKey(cell)))
         issueKindByCell.set(cellKey(cell), issue.kind);

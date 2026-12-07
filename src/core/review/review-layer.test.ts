@@ -11,6 +11,7 @@ import {
   type ReviewAction,
   type ReviewLayer,
 } from "./review-layer";
+import { findSuggestionConflicts } from "./conflicts";
 import { issueStatuses } from "./issue-status";
 
 const cell = (rowId: `r${number}`, columnId: `c${number}`): CellRef => ({
@@ -275,5 +276,26 @@ describe("issueResolutions", () => {
 
   it("returns null for open issues", () => {
     expect(issueResolutions([price], EMPTY_REVIEW).get(price.id)).toBeNull();
+  });
+});
+
+describe("precomputed statuses", () => {
+  it("give the same answers as statuses computed inside", () => {
+    const review = act(EMPTY_REVIEW, price.id, { type: "accept" }).review;
+    const statuses = issueStatuses(issues, review);
+    const all = issues.map((issue) => issue.id);
+
+    expect(
+      bulkAcceptable(
+        issues,
+        review,
+        all,
+        statuses,
+        findSuggestionConflicts(issues),
+      ),
+    ).toEqual(bulkAcceptable(issues, review, all));
+    expect(issueResolutions(issues, review, statuses)).toEqual(
+      issueResolutions(issues, review),
+    );
   });
 });
