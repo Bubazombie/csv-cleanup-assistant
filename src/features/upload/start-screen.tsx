@@ -108,7 +108,12 @@ const EXAMPLE_MARK =
 function ExampleRow() {
   return (
     <figure className="m-0 overflow-hidden rounded-panel border border-line">
-      <div className="overflow-x-auto">
+      <div
+        role="region"
+        aria-label="Example row"
+        tabIndex={0}
+        className="overflow-x-auto"
+      >
         <table className={`${GRID.table} min-w-215`}>
           <caption className="sr-only">
             An example row with two suggested changes

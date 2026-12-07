@@ -95,13 +95,16 @@ export function checksSummary(added: number): string {
     : `AI checks done. They added ${countOf(added, "issue", "issues")}.`;
 }
 
-/** The accessible name of a mark in the table, which names the source in words. */
-export function markLabel(args: {
+/**
+ * Words read before and after a mark's visible values, so its accessible name names the source
+ * and still contains the text it shows (WCAG 2.5.3).
+ */
+export function markWords(args: {
   line: number;
   column: string;
   issue: Issue;
   others: number;
-}): string {
+}): { lead: string; tail: string } {
   const what =
     args.issue.suggestion === null
       ? "needs review"
@@ -112,7 +115,13 @@ export function markLabel(args: {
     args.others === 0
       ? ""
       : `, and ${countOf(args.others, "more issue", "more issues")}`;
-  return `Line ${args.line}, ${args.column}: ${what}${more}. Show details.`;
+  return {
+    lead: `Line ${args.line}, ${args.column}: ${what}${more}. `,
+    tail:
+      args.issue.suggestion === null
+        ? ". Show details."
+        : ", new value then old. Show details.",
+  };
 }
 
 export function columnTip(open: number): string {

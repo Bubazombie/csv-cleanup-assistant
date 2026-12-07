@@ -61,7 +61,12 @@ export function PreviewScreen({
         </Button>
       </div>
 
-      <div className="overflow-auto rounded-panel border border-line">
+      <div
+        role="region"
+        aria-label={`First rows of ${file.fileName}`}
+        tabIndex={0}
+        className="overflow-auto rounded-panel border border-line"
+      >
         <table className={GRID.table}>
           <caption className="sr-only">
             The first rows of {file.fileName}

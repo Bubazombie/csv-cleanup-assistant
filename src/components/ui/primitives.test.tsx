@@ -128,6 +128,48 @@ describe("TooltipButton", () => {
   });
 });
 
+describe("TooltipButton placement", () => {
+  function renderInBounds(buttonLeft: number) {
+    render(
+      <div data-tooltip-bounds>
+        <TooltipButton label="Show" tip="Tip" align="center" onClick={vi.fn()}>
+          1 open
+        </TooltipButton>
+      </div>,
+    );
+    const bounds = document.querySelector("[data-tooltip-bounds]");
+    const button = screen.getByRole("button", { name: "Show" });
+    const rect = (left: number, width: number) =>
+      ({ left, right: left + width, width }) as DOMRect;
+    vi.spyOn(bounds as Element, "getBoundingClientRect").mockReturnValue(
+      rect(0, 600),
+    );
+    vi.spyOn(button, "getBoundingClientRect").mockReturnValue(
+      rect(buttonLeft, 40),
+    );
+    return { button, tip: screen.getByText("Tip") };
+  }
+
+  it("stays centred with room on both sides", async () => {
+    const { button, tip } = renderInBounds(280);
+    await userEvent.setup().hover(button);
+    expect(tip).toHaveClass("left-1/2");
+  });
+
+  it("moves inside the right or left edge of its bounds", async () => {
+    const user = userEvent.setup();
+    const near = renderInBounds(540);
+    await user.hover(near.button);
+    expect(near.tip).toHaveClass("right-0");
+  });
+
+  it("moves inside the left edge", async () => {
+    const { button, tip } = renderInBounds(10);
+    await userEvent.setup().hover(button);
+    expect(tip).toHaveClass("left-0");
+  });
+});
+
 describe("Toast", () => {
   it("goes away by itself after a few seconds", () => {
     vi.useFakeTimers();

@@ -16,7 +16,7 @@ import {
   columnTip,
   doneLabel,
   exportMessage,
-  markLabel,
+  markWords,
   whereIs,
 } from "./review-copy";
 
@@ -56,18 +56,20 @@ describe("review copy", () => {
     expect(checksSummary(4)).toBe("AI checks done. They added 4 issues.");
   });
 
-  it("names the source of a mark in words", () => {
+  it("names the source of a mark in words around its values", () => {
     const args = { line: 2, column: "price", others: 0 };
 
-    expect(markLabel({ ...args, issue: priceFix })).toBe(
-      "Line 2, price: change suggested by a rule. Show details.",
+    expect(markWords({ ...args, issue: priceFix })).toEqual({
+      lead: "Line 2, price: change suggested by a rule. ",
+      tail: ", new value then old. Show details.",
+    });
+    expect(markWords({ ...args, issue: aiStatus, others: 1 }).lead).toBe(
+      "Line 2, price: change suggested by AI, and 1 more issue. ",
     );
-    expect(markLabel({ ...args, issue: aiStatus, others: 1 })).toBe(
-      "Line 2, price: change suggested by AI, and 1 more issue. Show details.",
-    );
-    expect(markLabel({ ...args, issue: missingPrice, others: 2 })).toBe(
-      "Line 2, price: needs review, and 2 more issues. Show details.",
-    );
+    expect(markWords({ ...args, issue: missingPrice, others: 2 })).toEqual({
+      lead: "Line 2, price: needs review, and 2 more issues. ",
+      tail: ". Show details.",
+    });
   });
 
   it("words the column buttons, types and the export toast", () => {

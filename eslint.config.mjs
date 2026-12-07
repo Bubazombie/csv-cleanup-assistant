@@ -14,6 +14,16 @@ const eslintConfig = defineConfig([
       ...jsxA11y.flatConfigs.strict.rules,
       // Keeps eslint-config-next's mapping so next/image is checked like <img>.
       "jsx-a11y/alt-text": ["error", { img: ["Image"] }],
+      // A scrolling area that holds no control is a named region that takes focus, so
+      // keyboard users can scroll it (axe: scrollable-region-focusable).
+      "jsx-a11y/no-noninteractive-tabindex": [
+        "error",
+        {
+          tags: [],
+          roles: ["tabpanel", "region"],
+          allowExpressionValues: true,
+        },
+      ],
     },
   },
   {

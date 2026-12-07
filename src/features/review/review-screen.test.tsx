@@ -119,17 +119,17 @@ describe("ReviewScreen", () => {
     expect(table).toHaveAttribute("aria-rowcount", "5");
     expect(
       within(table).getByRole("button", {
-        name: "Line 2, status: change suggested by a rule. Show details.",
+        name: /^Line 2, status: change suggested by a rule\.\s*Active\s*active, new value then old\. Show details\.$/,
       }),
-    ).toHaveTextContent("Activeactive");
+    ).toBeInTheDocument();
     expect(
       within(table).getByRole("button", {
-        name: "Line 3, price: needs review. Show details.",
+        name: /^Line 3, price: needs review\.\s*empty\. Show details\.$/,
       }),
     ).toHaveTextContent("empty");
     expect(
       within(table).getByRole("button", {
-        name: "Line 5, status: change suggested by a rule, and 1 more issue. Show details.",
+        name: /^Line 5, status: change suggested by a rule, and 1 more issue\./,
       }),
     ).toBeInTheDocument();
     expect(
@@ -437,7 +437,7 @@ describe("ReviewScreen", () => {
 
     await user.click(
       screen.getByRole("button", {
-        name: "Line 3, price: needs review. Show details.",
+        name: /^Line 3, price: needs review\.\s*empty\. Show details\.$/,
       }),
     );
 
@@ -539,7 +539,7 @@ describe("ReviewScreen", () => {
 
     await user.click(
       screen.getByRole("button", {
-        name: "Line 3, price: needs review. Show details.",
+        name: /^Line 3, price: needs review\.\s*empty\. Show details\.$/,
       }),
     );
     expect(issues).toHaveAttribute("aria-pressed", "true");

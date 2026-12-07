@@ -203,10 +203,15 @@ export function ReviewScreen({
     [],
   );
 
+  // Scrolls the list to a new selection once its item is rendered; the first one is at the top.
+  const revealedItem = useRef(selectedId);
   useEffect(() => {
-    if (selectedId === null) return;
-    reveal(elements.items.get(selectedId), list.current);
-  }, [selectedId, elements, windowRange]);
+    if (selectedId === null || selectedId === revealedItem.current) return;
+    const item = elements.items.get(selectedId);
+    if (item === undefined) return;
+    revealedItem.current = selectedId;
+    reveal(item, list.current);
+  }, [selectedId, elements, windowRange.start, windowRange.end]);
 
   useEffect(() => {
     const request = state.focus;

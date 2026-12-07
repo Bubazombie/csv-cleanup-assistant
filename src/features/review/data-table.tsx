@@ -22,7 +22,7 @@ import { type ApprovedReview } from "@/core/review/apply-review";
 import { type IssueStatus } from "@/core/review/issue-status";
 
 import { scrollBehavior } from "./reveal";
-import { columnButtonLabel, columnTip, markLabel } from "./review-copy";
+import { columnButtonLabel, columnTip, markWords } from "./review-copy";
 import { type TableIndex } from "./review-model";
 
 export type TableColumn = {
@@ -109,13 +109,16 @@ export function DataTable({
     if (height > 0 && Math.abs(height - rowHeight) > 0.5) setRowHeight(height);
   }, [rowHeight, index]);
 
+  // The selection the table last scrolled to. The first one is left where it is, as the
+  // table opens at its start.
+  const revealed = useRef(target?.issueId);
   useEffect(() => {
     const element = box.current;
     if (target === null || element === null) return;
+    if (target.issueId === revealed.current) return;
+    revealed.current = target.issueId;
     revealTarget(element, head.current, target, rowHeight);
-    // Only a new selection scrolls; a changed row height alone does not.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [target?.issueId]);
+  }, [target, rowHeight]);
 
   const total = index.rows.length;
   const first = Math.floor(viewport.top / rowHeight);
@@ -138,6 +141,10 @@ export function DataTable({
   return (
     <div
       ref={box}
+      role="region"
+      aria-label="Rows with issues"
+      data-tooltip-bounds
+      tabIndex={0}
       className="min-h-0 flex-1 overflow-auto rounded-panel border border-line"
     >
       <table className={GRID.table} aria-rowcount={total + 1}>
@@ -323,7 +330,7 @@ function Cell({
   const tone: MarkTone = shown.source === "ai" ? "ai" : "rule";
   const change = shown.suggestion?.change;
   const isSelected = shown.id === selectedId;
-  const label = markLabel({
+  const words = markWords({
     line: row.line,
     column: column.name,
     issue: shown,
@@ -334,27 +341,29 @@ function Cell({
     return (
       <button
         type="button"
-        aria-label={label}
         onClick={() => onSelect(shown.id)}
         className={`enter ${MARK} ${TONE_TINT[tone]} ${isSelected ? `ring-2 ${TONE_RING[tone]}` : ""}`}
       >
+        <span className="sr-only">{words.lead}</span>
         <ChangeMarkLines
           after={change.to}
           before={change.from}
           tone={tone}
           size="cell"
         />
+        <span className="sr-only">{words.tail}</span>
       </button>
     );
   }
   return (
     <button
       type="button"
-      aria-label={label}
       onClick={() => onSelect(shown.id)}
       className={`enter ${MARK} bg-flag ${isSelected ? "ring-2 ring-ink" : ""} ${original === "" ? "text-muted italic" : "text-ink"}`}
     >
+      <span className="sr-only">{words.lead}</span>
       {original === "" ? "empty" : original}
+      <span className="sr-only">{words.tail}</span>
     </button>
   );
 }

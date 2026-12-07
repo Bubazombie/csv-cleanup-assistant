@@ -1,5 +1,16 @@
 import { useEffect, useState, type ReactNode } from "react";
 
+type Placement = "center" | "start" | "end";
+
+const PLACEMENT: Record<Placement, string> = {
+  center: "left-1/2 -translate-x-1/2",
+  start: "left-0",
+  end: "right-0",
+};
+
+/** Half the tooltip's widest size, max-w-55. */
+const HALF_WIDTH = 110;
+
 /**
  * A small button with a tooltip that shows on hover and on keyboard focus, stays while the
  * pointer is over it, and hides with Esc until the next hover or focus (WCAG 1.4.13). The
@@ -16,7 +27,10 @@ export function TooltipButton({
 }: {
   label: string;
   tip: string;
-  /** "end" keeps the tooltip inside the right edge, for the last column of a table. */
+  /**
+   * Where the tooltip sits under the button by default. Inside an element marked
+   * `data-tooltip-bounds`, it moves to stay within that element's edges.
+   */
   align: "center" | "end";
   onClick: () => void;
   className?: string;
@@ -24,6 +38,7 @@ export function TooltipButton({
 }) {
   const [active, setActive] = useState({ hovered: false, focused: false });
   const [dismissed, setDismissed] = useState(false);
+  const [placement, setPlacement] = useState<Placement>(align);
   const engaged = active.hovered || active.focused;
 
   useEffect(() => {
@@ -38,8 +53,9 @@ export function TooltipButton({
     return () => document.removeEventListener("keydown", onKey, true);
   }, [engaged, dismissed]);
 
-  const show = (part: "hovered" | "focused", event?: { target: Element }) => {
-    if (part === "focused" && !event?.target.matches(":focus-visible")) return;
+  const show = (part: "hovered" | "focused", button: HTMLElement) => {
+    if (part === "focused" && !button.matches(":focus-visible")) return;
+    setPlacement(placeWithin(button, align));
     setDismissed(false);
     setActive((current) => ({ ...current, [part]: true }));
   };
@@ -52,9 +68,9 @@ export function TooltipButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      onMouseEnter={() => show("hovered")}
+      onMouseEnter={(event) => show("hovered", event.currentTarget)}
       onMouseLeave={() => hide("hovered")}
-      onFocus={(event) => show("focused", event)}
+      onFocus={(event) => show("focused", event.currentTarget)}
       onBlur={() => hide("focused")}
       className={`relative ${className}`}
     >
@@ -64,7 +80,7 @@ export function TooltipButton({
         data-motion
         data-visible={visible}
         className={`absolute top-full z-5 mt-2 w-max max-w-55 cursor-default rounded-tip bg-ink px-2.25 py-1.75 text-left text-12 leading-tip font-normal whitespace-normal text-white ${
-          align === "end" ? "right-0" : "left-1/2 -translate-x-1/2"
+          PLACEMENT[placement]
         } ${
           visible
             ? "pointer-events-auto translate-y-0 opacity-100"
@@ -75,4 +91,17 @@ export function TooltipButton({
       </span>
     </button>
   );
+}
+
+/** Keeps a centred tooltip inside the nearest bounds, where a scrolling table would clip it. */
+function placeWithin(button: HTMLElement, align: Placement): Placement {
+  const bounds = button
+    .closest("[data-tooltip-bounds]")
+    ?.getBoundingClientRect();
+  if (bounds === undefined || align !== "center") return align;
+  const rect = button.getBoundingClientRect();
+  const middle = rect.left + rect.width / 2;
+  if (middle + HALF_WIDTH > bounds.right) return "end";
+  if (middle - HALF_WIDTH < bounds.left) return "start";
+  return "center";
 }
