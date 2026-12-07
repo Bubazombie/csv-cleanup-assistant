@@ -2,6 +2,8 @@
 
 Galley proofreads a CSV file. It finds duplicates, inconsistent values, missing data and suspicious records with deterministic rules and four model checks, and lets you accept, reject or edit every suggested change before you export a clean file and a log of the changes. Nothing in the file changes without your approval, the file never leaves the browser, and the model receives only summaries of the columns and the candidate duplicate pairs.
 
+Live demo: https://csv-cleanup-assistant.vercel.app/
+
 ## Run it locally
 
 Requirements: Node 24 and npm.
@@ -41,3 +43,7 @@ To use the real model, set `AI_PROVIDER=anthropic` and `ANTHROPIC_API_KEY` in `.
 - `src/components/ui`: components the screens share.
 
 Significant decisions are recorded in `docs/adr`.
+
+## Deployment
+
+Production runs on Vercel. The four AI routes under `/api/analysis` are rate limited per IP at the edge by a Vercel Firewall rule (20 requests per 10 minutes), so over the limit the edge returns 429; the rule is configured in the Vercel dashboard, not in this repo.
