@@ -39,6 +39,21 @@
   --text-34: 34px;
   --text-48: 48px;
 
+  --leading-*: initial;
+  --leading-hero: 1.04;
+  --leading-legend: 1.15;
+  --leading-mark: 1.25;
+  --leading-value: 1.3;
+  --leading-tip: 1.4;
+  --leading-toast: 1.45;
+  --leading-body: 1.5;
+  --leading-copy: 1.55;
+
+  --tracking-*: initial;
+  --tracking-brand: -0.03em;
+  --tracking-title: -0.02em;
+  --tracking-heading: -0.01em;
+
   --radius-*: initial;
   --radius-mark: 3px;
   --radius-sm: 4px;
@@ -88,6 +103,10 @@
 }
 
 @layer base {
+  html {
+    line-height: normal;
+  }
+
   body {
     background-color: var(--color-white);
     color: var(--color-ink);
@@ -132,9 +151,18 @@
   }
 }
 
+/* The yellow band behind the wordmark, as on a proof sheet. */
+@utility highlight-band {
+  background-image: linear-gradient(
+    transparent 56%,
+    var(--color-highlight) 56%,
+    var(--color-highlight) 92%,
+    transparent 92%
+  );
+}
+
+/* Callers set the size: 14px on the start screen, 12px in the review panel. */
 @utility spinner {
-  width: 14px;
-  height: 14px;
   flex: none;
   border-radius: 50%;
   border: 2px solid var(--color-line-strong);
