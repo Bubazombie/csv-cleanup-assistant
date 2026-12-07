@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Galley
 
-## Getting Started
+Galley proofreads a CSV file. It finds duplicates, inconsistent values, missing data and suspicious records with deterministic rules and four model checks, and lets you accept, reject or edit every suggested change before you export a clean file and a log of the changes. Nothing in the file changes without your approval, the file never leaves the browser, and the model receives only summaries of the columns and the candidate duplicate pairs.
 
-First, run the development server:
+## Run it locally
+
+Requirements: Node 24 and npm.
+
+```bash
+npm install
+cp .env.example .env.local
+```
+
+To work without a key, set `AI_PROVIDER=fake` in `.env.local`. The fake model answers deterministically from the request and covers the sample file. Then:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 and choose "Open the sample file".
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To use the real model, set `AI_PROVIDER=anthropic` and `ANTHROPIC_API_KEY` in `.env.local`. The key stays on the server.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Commands
 
-## Learn More
+| Command                 | What it does                                                                           |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| `npm run dev`           | Development server                                                                     |
+| `npm run check`         | Format check, lint, typecheck, unit and integration tests with coverage                |
+| `npm run test`          | Unit and integration tests                                                             |
+| `npm run test:e2e`      | End-to-end tests on desktop and phone viewports, with the fake model                   |
+| `npm run build`         | Production build                                                                       |
+| `npm run start`         | Serve the production build                                                             |
+| `npm run ai:live-check` | Manual check of the real model on the sample; calls the model provider and costs money |
 
-To learn more about Next.js, take a look at the following resources:
+## How it is built
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/core`: pure domain logic: parsing, profiles, rules, near duplicates, model inputs and findings, the review layer and the export.
+- `src/server`: the model port, its adapters and the versioned prompts.
+- `src/features`: the start, preview and review screens, the analysis client and the session saved in the browser.
+- `src/components/ui`: components the screens share.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Significant decisions are recorded in `docs/adr`.
