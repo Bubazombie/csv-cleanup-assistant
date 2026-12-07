@@ -4,6 +4,8 @@ Galley proofreads a CSV file. It finds duplicates, inconsistent values, missing 
 
 Live demo: https://csv-cleanup-assistant.vercel.app/
 
+To try your own file, upload a CSV with a header row, up to 5 MB, 10,000 rows and 50 columns. The live demo allows about five full checks every 10 minutes from the same network.
+
 ## Run it locally
 
 Requirements: Node 24 and npm.
